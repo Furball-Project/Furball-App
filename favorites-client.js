@@ -1,5 +1,5 @@
 /*
-PREVIA
+NewCatalog
 
 favorites-client.js
 
@@ -7,7 +7,7 @@ Favorites Client
 
 Responsibility:
 
-- Communicate with PREVIA Core Favorites API.
+- Communicate with NewCatalog Core Favorites API.
 - Send authenticated Favorites requests to Core.
 - Return Favorites data to Frontend.
 - Do not contain business logic.
