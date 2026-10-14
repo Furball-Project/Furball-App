@@ -1,5 +1,5 @@
 /*
-PREVIA
+NewCatalog
 
 LocalFavoritesStorage.js
 
@@ -16,7 +16,7 @@ This is the guest Favorites storage implementation.
 
 const LocalFavoritesStorage = (() => {
 
-    const STORAGE_KEY = "previa-favorites";
+    const STORAGE_KEY = "newcatalog-favorites";
 
     function getAll() {
 
