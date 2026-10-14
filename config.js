@@ -1,10 +1,10 @@
 /* =========================================
-   PREVIA Configuration
+   NewCatalog Configuration
 ========================================= */
 
 const Config = {
 
-    siteName: "PREVIA",
+    siteName: "NewCatalog",
 
     siteUrl:
         window.location.origin +
@@ -12,33 +12,33 @@ const Config = {
 
     currency: "€",
 
-    telegramUsername: "Ad_astra_per_astera",
+    telegramUsername: "",
 
     /*
     Public Core endpoint configuration.
     Never place a secret or signing key in the frontend.
     */
-    coreOrderApiUrl: "https://previa-core.onrender.com/api/orders",
-    coreCustomerApiUrl: "https://previa-core.onrender.com/api/customer",
-    coreFavoritesApiUrl: "https://previa-core.onrender.com/api/favorites",
+    coreOrderApiUrl: "",
+    coreCustomerApiUrl: "",
+    coreFavoritesApiUrl: "",
 
     /*
     Telegram Login OIDC configuration for the standalone Web app.
     The Client ID is public and is safe to expose in frontend code.
     Never place the Telegram Client Secret or bot token here.
     */
-    telegramOidcClientId: "8970735353",
+    telegramOidcClientId: "",
 
     /*
-    Canonical production URI used by PREVIA for the Telegram Login
+    Canonical production URI used by NewCatalog for the Telegram Login
     popup/OIDC integration. It must be registered in @BotFather.
     */
-    telegramOidcRedirectUri: "https://previa-vintage.shop/",
+    telegramOidcRedirectUri: "",
 
     /*
     Short-lived browser state for the Telegram Login nonce.
     */
-    telegramOidcNonceStorageKey: "previa-telegram-oidc-nonce"
+    telegramOidcNonceStorageKey: "newcatalog-telegram-oidc-nonce"
 
 };
 
