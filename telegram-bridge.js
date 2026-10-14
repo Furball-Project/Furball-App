@@ -1,6 +1,6 @@
 /*
 ==================================================
-PREVIA
+NewCatalog
 
 telegram-bridge.js
 
@@ -9,7 +9,7 @@ Telegram Bridge
 Responsibility:
 
 - Communicate with Telegram authentication surfaces.
-- Convert verified Telegram data into PREVIA Identity.
+- Convert verified Telegram data into NewCatalog Identity.
 - Never contain business logic.
 ==================================================
 */
@@ -17,10 +17,10 @@ Responsibility:
 const TelegramBridge = (() => {
 
     const WEB_OIDC_STORAGE_KEY =
-        "previa-telegram-oidc";
+        "newcatalog-telegram-oidc";
 
     const WEB_SESSION_STORAGE_KEY =
-        "previa-telegram-session";
+        "newcatalog-telegram-session";
 
     let authentication = null;
 
