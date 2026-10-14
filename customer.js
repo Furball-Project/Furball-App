@@ -1,13 +1,13 @@
 /*
 ==================================================
-PREVIA
+NewCatalog
 
 customer.js
 
 Customer Module
 
 Responsibility:
-- Represent a PREVIA customer.
+- Represent a NewCatalog customer.
 - Create customer objects.
 - Validate customer objects.
 ==================================================
