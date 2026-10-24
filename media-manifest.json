@@ -2214,5 +2214,14 @@
       "mimeType": "image/webp",
       "updated": "2026-10-24T18:24:48.293Z"
     }
+  ],
+  "TEST-MEDIA-004": [
+    {
+      "id": "1NW7ZmjoI00d50OLmJn-PyAuTKXe-QjtK",
+      "name": "1.webp",
+      "size": 84804,
+      "mimeType": "image/webp",
+      "updated": "2026-10-24T18:25:02.547Z"
+    }
   ]
 }
