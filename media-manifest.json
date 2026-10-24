@@ -2181,5 +2181,20 @@
       "updated": "2026-10-03T22:52:23.043Z"
     }
   ],
-  "TEST-MEDIA-001": []
+  "TEST-MEDIA-001": [
+    {
+      "id": "19sx-6KZxkbi3TsirQhtQ42b924SzuWTS",
+      "name": "1.webp",
+      "size": 21694,
+      "mimeType": "image/webp",
+      "updated": "2026-10-23T11:16:34.808Z"
+    },
+    {
+      "id": "1HjtZNSjMRhVwvlibBn_0cZmA0KpOvvl5",
+      "name": "2.webp",
+      "size": 44184,
+      "mimeType": "image/webp",
+      "updated": "2026-10-24T16:06:22.510Z"
+    }
+  ]
 }
