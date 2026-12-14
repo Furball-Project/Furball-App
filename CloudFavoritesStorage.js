@@ -1,5 +1,5 @@
 /*
-PREVIA
+NewCatalog
 
 CloudFavoritesStorage.js
 
@@ -7,7 +7,7 @@ Cloud Favorites Storage
 
 Responsibility:
 
-- Implement FavoritesStorage using the PREVIA Cloud API.
+- Implement FavoritesStorage using the Cloud API.
 - Communicate with FavoritesClient.
 - Remain independent from Favorites business logic.
 

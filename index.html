@@ -3,34 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PREVIA — Vintage Watches & Jewellery</title>
-    <!-- SEO -->
+    <title>NewCatalog</title>
 
-    <meta name="description" content="PREVIA Vintage — curated vintage watches & jewellery.">
+<!-- SEO -->
+<meta name="description" content="NewCatalog">
 
-    <!-- Open Graph -->
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NewCatalog">
+<meta property="og:title" content="NewCatalog">
+<meta property="og:description" content="NewCatalog">
 
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="PREVIA">
-    <meta property="og:title" content="PREVIA">
-    <meta property="og:description" content="Vintage Watches & Jewellery">
-    <meta property="og:url" content="https://previa-vintage.shop">
-    <meta property="og:image" content="https://previa-vintage.shop/images/share-banner.jpg">
-
-    <!-- Twitter -->
-
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="PREVIA">
-    <meta name="twitter:description" content="Vintage Watches & Jewellery">
-    <meta name="twitter:image" content="https://previa-vintage.shop/images/share-banner.jpg">
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NewCatalog">
+<meta name="twitter:description" content="NewCatalog">
+    <meta name="twitter:image" content="https://NewCatalog/images/share-banner.jpg">
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
-    
+
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    
+
 </head>
 <body>
 
@@ -60,11 +56,18 @@
 </div>
 
     <div class="container">
-<img
-    src="images/banner.jpg"
-    alt="Previa Vintage"
-    class="banner-image"
->
+<picture class="banner-picture">
+    <source
+        media="(min-width: 768px)"
+        srcset="images/banner-desktop.webp"
+    >
+
+    <img
+        src="images/banner.webp"
+        alt="NewCatalog"
+        class="banner-image"
+    >
+</picture>
         <div class="subtitle-row">
 
     <p class="subtitle">Vintage Watches & Jewellery</p>
@@ -89,28 +92,114 @@
 </div>
 
 <div class="gold-divider"></div>
-        
+
         </div>
     <div id="search-container">
+        <div class="search-sort-row">
+            <div class="search-field">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="🔍 Пошук товару..."
+                    onfocus="Search.enterSearchMode()"
+                    oninput="Search.handleInput(this.value)"
+                >
 
-    <input
-        type="text"
-        id="searchInput"
-        placeholder="🔍 Пошук товару..."
-        onfocus="Search.enterSearchMode()"
-        oninput="Search.handleInput(this.value)"
-    >
+                <button
+                    type="button"
+                    id="search-clear"
+                    aria-label="Очистити пошук"
+                    hidden
+                >
+                    ×
+                </button>
+            </div>
 
-    <button
-        type="button"
-        id="search-clear"
-        aria-label="Очистити пошук"
-        hidden
-    >
-        ×
-    </button>
+            <button
+                type="button"
+                id="catalog-sort-button"
+                aria-label="Відкрити сортування"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="catalog-sort-panel"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                >
+                    <path d="M4 6h6m4 0h6M4 12h2m4 0h10M4 18h10m4 0h2" />
+                    <circle cx="12" cy="6" r="2" />
+                    <circle cx="8" cy="12" r="2" />
+                    <circle cx="16" cy="18" r="2" />
+                </svg>
+            </button>
+        </div>
+    </div>
 
-</div>
+    <div id="catalog-sort-overlay" hidden>
+        <section
+            id="catalog-sort-panel"
+            class="catalog-sort-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="catalog-sort-title"
+            tabindex="-1"
+        >
+            <header class="catalog-sort-header">
+                <h2 id="catalog-sort-title">Сортування</h2>
+                <button
+                    type="button"
+                    class="catalog-sort-close"
+                    id="catalog-sort-close"
+                    aria-label="Закрити сортування"
+                >
+                    ×
+                </button>
+            </header>
+
+            <fieldset class="catalog-sort-options" id="catalog-sort-options">
+                <legend class="catalog-sort-visually-hidden">Порядок товарів</legend>
+
+                <label class="catalog-sort-option">
+                    <input type="radio" name="catalog-sort-mode" value="default">
+                    <span>За замовчуванням</span>
+                </label>
+
+                <label class="catalog-sort-option">
+                    <input type="radio" name="catalog-sort-mode" value="date-desc">
+                    <span>Спочатку нові</span>
+                </label>
+
+                <label class="catalog-sort-option">
+                    <input type="radio" name="catalog-sort-mode" value="price-asc">
+                    <span>Ціна: від нижчої до вищої</span>
+                </label>
+
+                <label class="catalog-sort-option">
+                    <input type="radio" name="catalog-sort-mode" value="price-desc">
+                    <span>Ціна: від вищої до нижчої</span>
+                </label>
+            </fieldset>
+
+            <footer class="catalog-sort-actions">
+                <button type="button" class="catalog-sort-cancel" id="catalog-sort-cancel">
+                    Скасувати
+                </button>
+                <button type="button" class="catalog-sort-apply" id="catalog-sort-apply">
+                    Застосувати
+                </button>
+            </footer>
+        </section>
+    </div>
 
 <div id="main-screen">
 
@@ -127,7 +216,7 @@
         class="home-btn"
         onclick="showImmerse()"
 >
-         PREVIA Club
+         NewCatalog Club
     </button>
 
     <button
@@ -202,37 +291,18 @@
     ←
 </button>
 
-<div
-    id="lightbox"
-    class="lightbox"
-    onclick="closeLightbox()">
-
-    <span
-    id="lightboxClose"
-    class="close-lightbox"
-    onclick="event.stopPropagation(); closeLightbox()">
-    </span>
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span id="lightboxClose" class="close-lightbox" onclick="event.stopPropagation(); closeLightbox()"></span>
 
     <img
         id="lightbox-image"
         class="lightbox-image"
         src=""
         alt=""
-        onclick="event.stopPropagation()"
     >
 
-    <button
-    id="lightboxPrev"
-    class="lightbox-prev"
-    onclick="event.stopPropagation(); previousImage()">
-</button>
-
-<button
-    id="lightboxNext"
-    class="lightbox-next"
-    onclick="event.stopPropagation(); nextImage()">
-</button>
-
+    <button id="lightboxPrev" class="lightbox-prev" onclick="event.stopPropagation(); previousImage()"></button>
+    <button id="lightboxNext" class="lightbox-next" onclick="event.stopPropagation(); nextImage()"></button>
 </div>
 
 <div id="toast"></div>
@@ -290,7 +360,7 @@
 
     <div class="immerse-window">
 
-    <h2>PREVIA</h2>
+    <h2>NewCatalog</h2>
 
     <p>❤ Ваші вподобані товари завжди з вами</p>
 
@@ -323,16 +393,16 @@
 </div>
 
 <!-- =========================================
-     About PREVIA
+     About NewCatalog
 ========================================= -->
 
-<div id="about-modal" class="immerse-modal hidden">
+<div id="about-modal" class="immerse-modal info-modal hidden">
 
     <div class="immerse-window">
 
     <div class="about-content">
 
-        <h2>PREVIA</h2>
+        <h2>NewCatalog</h2>
 
         <p>
             Не всі речі стають частиною історії.<br>
@@ -340,7 +410,7 @@
         </p>
 
         <p>
-            PREVIA — простір вінтажних годинників та прикрас,
+            NewCatalog — простір вінтажних годинників та прикрас,
             які пережили свій час і зберегли те,
             що неможливо створити заново:
             характер, слід часу та власну історію.
@@ -370,7 +440,7 @@
         </p>
 
         <p>
-            Тому PREVIA — це не прагнення зібрати
+            Тому NewCatalog — це не прагнення зібрати
             якомога більше речей.
         </p>
 
@@ -383,7 +453,7 @@
         </p>
 
         <p>
-            <strong>PREVIA Club</strong> — для тих,
+            <strong>NewCatalog Club</strong> — для тих,
             кому цікаво не лише володіти річчю,
             а й знати її історію.
         </p>
@@ -408,6 +478,286 @@
             type="button"
             class="immerse-close-btn"
             onclick="closeAbout()"
+        >
+            ЗАКРИТИ
+        </button>
+
+    </div>
+
+</div>
+
+<!-- =========================================
+     Delivery & Payment
+========================================= -->
+
+<div id="delivery-modal" class="immerse-modal info-modal hidden">
+
+    <div class="immerse-window">
+
+        <div class="info-content">
+
+            <h2>ВАША ПОКУПКА У NewCatalog</h2>
+
+            <p>
+                У кожної покупки є свої важливі деталі.
+                Ми прагнемо, щоб процес замовлення був для вас
+                зрозумілим, комфортним і приємним —
+                від першого повідомлення до отримання вашої знахідки.
+            </p>
+
+            <p><strong>ОФОРМЛЕННЯ ЗАМОВЛЕННЯ</strong></p>
+
+            <p>
+                Оберіть вподобану річ та надішліть нам повідомлення
+                або посилання на товар. Ми допоможемо з оформленням
+                покупки та відповімо на всі ваші запитання.
+            </p>
+
+            <p>
+                Якщо вам потрібен час на роздуми,
+                можна скористатися бронюванням.
+            </p>
+
+            <p><strong>ОПЛАТА</strong></p>
+
+            <p>
+                Доступні кілька способів оплати:
+            </p>
+
+            <p>
+                Повна оплата на реквізити ФОП, післяплата
+                з передоплатою 500 грн або особистий візит
+                до нашого офісу у Львові за попереднім записом.
+            </p>
+
+            <p>
+                Також доступна оплата частинами від monobank.
+            </p>
+
+            <p><strong>БРОНЮВАННЯ</strong></p>
+
+            <p>
+                Ми можемо відкласти обрану річ для вас
+                на термін до 2 тижнів.
+            </p>
+
+            <p>
+                Для бронювання необхідно внести 10%
+                від повної вартості товару.
+                У разі відмови від покупки внесена сума не повертається.
+            </p>
+
+            <p>
+                Будь ласка, уточнюйте всі важливі деталі
+                до оформлення бронювання.
+            </p>
+
+            <p><strong>ОПЛАТА ЧАСТИНАМИ</strong></p>
+
+            <p>
+                Для придбання вінтажних годинників та прикрас
+                доступна послуга «Оплата частинами» від monobank.
+            </p>
+
+            <p>
+                Без комісій та додаткових переплат.
+                Оформлення займає лише кілька хвилин.
+                Напишіть нам — і ми допоможемо з оформленням.
+            </p>
+
+            <p><strong>ВІДПРАВЛЕННЯ ТА ДОСТАВКА</strong></p>
+
+            <p>
+                Оплачені замовлення по Україні відправляємо
+                протягом 1–3 робочих днів.
+            </p>
+
+            <p>
+                Також надсилаємо покупки за межі України.
+                Умови міжнародної доставки узгоджуємо індивідуально.
+            </p>
+
+            <p>
+                Якщо вам потрібне термінове відправлення
+                до певної дати, повідомте нас заздалегідь —
+                ми постараємося знайти рішення.
+            </p>
+
+            <p><strong>ПАКУВАННЯ ТА ОТРИМАННЯ</strong></p>
+
+            <p>
+                Якщо годинник або прикраса не має рідної коробки,
+                ми подбаємо про пакування у фірмову коробку NewCatalog.
+            </p>
+
+            <p>
+                Для замовлень із післяплатою доступні огляд
+                та примірка у відділенні пошти.
+            </p>
+
+            <p>
+                Кожну річ перевіряємо перед відправленням
+                та відповідаємо за її стан на момент передачі перевізнику.
+            </p>
+
+            <p>
+                Після отримання просимо дбайливо користуватися покупкою
+                та берегти її від ударів, вологи й неналежного використання.
+            </p>
+
+            <p>
+                Дякуємо, що обираєте NewCatalog та даруєте
+                вінтажним речам нову історію.
+            </p>
+
+            <p>
+                <strong>Завжди ваша,<br>
+                команда NewCatalog</strong>
+            </p>
+
+        </div>
+
+        <button
+            type="button"
+            class="immerse-close-btn"
+            onclick="closeDelivery()"
+        >
+            ЗАКРИТИ
+        </button>
+
+    </div>
+
+</div>
+
+<!-- SEARCH SERVICE MODAL -->
+
+<div id="search-service-modal" class="immerse-modal info-modal hidden">
+
+    <div class="immerse-window">
+
+        <div class="info-content">
+
+            <h2>ПОШУК ВІНТАЖУ ПІД КЛЮЧ</h2>
+
+            <h3>ВАШІ БАЖАННЯ — НАШ ПОШУК</h3>
+
+            <p>
+                Знаходимо вінтажні прикраси та годинники
+                за вашим індивідуальним запитом.
+            </p>
+
+            <p>
+                Шукаємо в різних країнах світу — лише серед
+                перевірених продавців, з якими співпрацюємо
+                не один рік.
+            </p>
+
+            <p>
+                Беремо на себе пошук та організаційні деталі,
+                щоб очікування знахідки було приємним.
+            </p>
+
+            <h3>ВАРТІСТЬ ПОСЛУГИ</h3>
+
+            <p>
+                <strong>100 €</strong>
+            </p>
+
+            <p>
+                Вартість послуги зараховується до кінцевої
+                вартості обраної речі.
+            </p>
+
+            <p>
+                <strong>Бюджет на річ — від 400 €.</strong>
+            </p>
+
+            <p>
+                Працюємо із запитами від цієї суми,
+                щоб пошук був результативним для обох сторін.
+            </p>
+
+            <h3>УМОВИ ПОШУКУ</h3>
+
+            <p>
+                Перед початком оцінюємо ваш запит, бюджет
+                і термін. Якщо пошук у цих межах неможливий —
+                не беремося за роботу.
+            </p>
+
+            <p>
+                Якщо ми запропонували 7–10 схожих варіантів,
+                але ви не схвалили жодного, робота вважається
+                виконаною. У такому разі 100 € за послугу
+                пошуку не повертаються.
+            </p>
+
+            <p>
+                Якщо ви самостійно відмовляєтеся від послуги
+                після початку роботи, оплата за пошук також
+                не повертається.
+            </p>
+
+            <h3>ОПЛАТА ОБРАНОЇ РЕЧІ</h3>
+
+            <p>
+                <strong>50%</strong> — передплата від загальної
+                вартості речі для її викупу.
+            </p>
+
+            <p>
+                <strong>50%</strong> — решта після отримання
+                замовлення нами.
+            </p>
+
+            <p>
+                Перед остаточним розрахунком обов'язково
+                надсилаємо вам детальні фото та відео
+                обраної речі.
+            </p>
+
+            <h3>ТЕРМІНИ ДОСТАВКИ</h3>
+
+            <p>
+                <strong>3–5 робочих тижнів</strong>
+            </p>
+
+            <p>
+                Орієнтовне очікування після викупу речі.
+            </p>
+
+            <p>
+                У нинішніх умовах доставка потребує більше часу.
+                Просимо врахувати це під час замовлення
+                та дякуємо за розуміння.
+            </p>
+
+            <h3>ВАШІ БАЖАННЯ — НАШ ПОШУК</h3>
+
+            <p>
+                Цінуємо ваш і наш час та прагнемо знайти
+                саме ту річ, що припала вам до душі.
+            </p>
+
+            <p>
+                Беремо на себе пошук і організаційні деталі,
+                щоб очікування знахідки було приємним.
+            </p>
+
+            <p>
+                <strong>Розкажіть нам про омріяну річ у Direct.</strong>
+            </p>
+
+            <p>
+                <em>З турботою, команда NewCatalog</em>
+            </p>
+
+        </div>
+
+        <button
+            type="button"
+            class="immerse-close-btn"
+            onclick="closeSearchService()"
         >
             ЗАКРИТИ
         </button>
@@ -458,7 +808,9 @@
 <script src="theme.js"></script>
 <script src="daily-facts.js"></script>
 <script src="daily-info.js"></script>
+<script src="sorting.js"></script>
 <script src="app.js"></script>
+<script src="swipe-navigation.js"></script>
 
 </body>
 </html>

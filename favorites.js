@@ -1,6 +1,6 @@
 /*
 ==================================================
-PREVIA
+NewCatalog
 
 favorites.js
 
@@ -21,8 +21,6 @@ Selected by FavoritesStorageManager
 */
 
 const Favorites = (() => {
-
-    const FAVORITES_STORAGE_KEY = "previa-favorites";
 
     let favorites = [];
 
@@ -191,8 +189,8 @@ const Favorites = (() => {
             item => item !== id
         );
 
-} 
-        
+}
+
         else {
 
             await provider.add(

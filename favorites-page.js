@@ -1,4 +1,8 @@
-function showFavorites(preserveScroll = false) {
+function showFavorites(preserveScroll = false, navigationMode = "auto") {
+    beginListScreen(
+        { type: "favorites", params: {}, scroll: {} },
+        navigationMode === "refresh" ? "replace" : navigationMode
+    );
 
     currentView = "favorites";
 
@@ -68,9 +72,9 @@ function showFavorites(preserveScroll = false) {
 
     }
 
-    const favoriteProducts = products.filter(product =>
+    const favoriteProducts = Sorting.apply(products.filter(product =>
     favoriteIds.includes(product.id)
-);
+));
 
 let html = `
     <h2>Favorites</h2>
@@ -106,6 +110,6 @@ function refreshFavoritesViewAfterReady() {
 
     }
 
-    showFavorites(true);
+    showFavorites(true, "refresh");
 
 }

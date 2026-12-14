@@ -1,13 +1,12 @@
 /*
 ==================================================
-PREVIA
-
+P
 OrderClient.js
 
 Order Client
 
 Responsibility:
-- Send order requests from the Frontend to PREVIA Core.
+- Send order requests from the Frontend to Core.
 - Provide Telegram WebApp initData to Core.
 - Keep idempotency key stable for one checkout attempt.
 - Do not contain order business logic.
@@ -23,7 +22,7 @@ const OrderClient = (() => {
             : "";
 
     const IDEMPOTENCY_KEY_STORAGE =
-        "previa_checkout_idempotency_key_v1";
+    "newcatalog_checkout_idempotency_key_v1";
 
     function createIdempotencyKey() {
         if (
@@ -104,7 +103,7 @@ const OrderClient = (() => {
 
     async function createOrder(orderDraft) {
         if (!CORE_API_URL) {
-            throw new Error("PREVIA Core Order API URL is not configured.");
+            throw new Error("Order service is not configured yet.");
         }
 
         const payload = normalizeOrderData(orderDraft || {});

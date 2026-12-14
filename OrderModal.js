@@ -356,22 +356,6 @@ const OrderModal = (() => {
         );
 
 
-        document.addEventListener(
-            "keydown",
-            event => {
-
-                if (
-                    event.key === "Escape" &&
-                    !modal.classList.contains("hidden")
-                ) {
-
-                    close();
-
-                }
-
-            }
-        );
-
         modal
             .querySelector(
                 ".order-add-product-btn"
@@ -422,14 +406,20 @@ const OrderModal = (() => {
         "click",
         () => {
 
+            if (isSubmitting()) return;
+
             if (openedFromCart) {
 
-                close();
-
-                if (
-                    typeof Cart !== "undefined"
-                ) {
-                    Cart.open();
+                if (close({ notify: false })) {
+                    try {
+                        if (typeof Cart !== "undefined") {
+                            Cart.open({ notify: false });
+                        }
+                    } finally {
+                        if (typeof window.notifyBackSurfaceChanged === "function") {
+                            window.notifyBackSurfaceChanged();
+                        }
+                    }
                 }
 
                 return;
@@ -472,6 +462,7 @@ const OrderModal = (() => {
 
     function open(product) {
 
+        const wasOpen = isOpen();
         createModal();
 
 
@@ -509,10 +500,15 @@ const OrderModal = (() => {
             "order-modal-open"
         );
 
+        if (!wasOpen && typeof window.notifyBackSurfaceChanged === "function") {
+            window.notifyBackSurfaceChanged();
+        }
+
     }
 
     function openCart(cartItems) {
 
+    const wasOpen = isOpen();
     createModal();
 
     if (!Array.isArray(cartItems) || !cartItems.length) {
@@ -543,6 +539,10 @@ const OrderModal = (() => {
         "order-modal-open"
     );
 
+    if (!wasOpen && typeof window.notifyBackSurfaceChanged === "function") {
+        window.notifyBackSurfaceChanged();
+    }
+
 }
 
     /*
@@ -551,14 +551,19 @@ const OrderModal = (() => {
     =========================================
     */
 
-    function close() {
+    function close(options = {}) {
+
+        if (isSubmitting()) {
+            return false;
+        }
 
         if (!modal) {
 
-            return;
+            return false;
 
         }
 
+        const wasOpen = isOpen();
 
         modal.classList.add(
             "hidden"
@@ -569,6 +574,54 @@ const OrderModal = (() => {
             "order-modal-open"
         );
 
+        if (wasOpen && options?.notify !== false &&
+            typeof window.notifyBackSurfaceChanged === "function") {
+            window.notifyBackSurfaceChanged();
+        }
+
+        return true;
+
+    }
+
+    function isOpen() {
+        return Boolean(modal && !modal.classList.contains("hidden"));
+    }
+
+    function isSubmitting() {
+        return Boolean(
+            window.OrderIntegration &&
+            typeof window.OrderIntegration.isSubmitting === "function" &&
+            window.OrderIntegration.isSubmitting()
+        );
+    }
+
+    function handleBack() {
+        if (!isOpen()) return false;
+
+        if (isSubmitting()) return true;
+
+        if (currentStep === 2) {
+            if (openedFromCart) {
+                if (close({ notify: false })) {
+                    try {
+                        if (typeof Cart !== "undefined") {
+                            Cart.open({ notify: false });
+                        }
+                    } finally {
+                        if (typeof window.notifyBackSurfaceChanged === "function") {
+                            window.notifyBackSurfaceChanged();
+                        }
+                    }
+                }
+            } else {
+                goToProductsStep();
+            }
+
+            return true;
+        }
+
+        close();
+        return true;
     }
 
 
@@ -1229,6 +1282,17 @@ function formatProductCode(sku) {
 
     }
 
+    /*
+    =========================================
+    Get Current Order Items
+    =========================================
+    */
+
+    function getItems() {
+
+        return items.map((product) => ({ ...product }));
+
+    }
 
     /*
     =========================================
@@ -1241,6 +1305,12 @@ function formatProductCode(sku) {
         open,
 
         openCart,
+
+        getItems,
+
+        isOpen,
+
+        handleBack,
 
         close
 

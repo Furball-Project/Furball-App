@@ -198,7 +198,7 @@ function initializeInitialRoute() {
 
     if (productId) {
 
-        showProduct(productId);
+        showProduct(productId, "direct");
 
     }
 
@@ -216,6 +216,8 @@ function initializeApplication() {
     TelegramBridge.ready();
 
     initializeInitialRoute();
+
+    initializeTelegramBackButton();
 
     console.log(
         "PREVIA UI_READY."

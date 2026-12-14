@@ -1,7 +1,5 @@
 /*
 ==================================================
-PREVIA
-
 OrderIntegration.js
 
 Checkout integration layer.
@@ -9,7 +7,7 @@ Checkout integration layer.
 Responsibility:
 - Intercept the existing OrderModal submit event.
 - Build the trusted client-side checkout payload.
-- Send it through OrderClient to PREVIA Core.
+- Send it through OrderClient to Core.
 - Clear Cart only after Core confirms success.
 - Keep the same idempotency key when a retry is needed.
 - Reflect successful reservation in the current App session.
@@ -44,6 +42,10 @@ Does NOT:
         button.textContent = value ? "ОБРОБКА..." : "ЗАМОВИТИ";
     }
 
+    window.OrderIntegration = Object.freeze({
+        isSubmitting: () => submitting
+    });
+
     function setError(modal, message) {
         let element = modal.querySelector(".order-submit-message");
         if (!element) {
@@ -68,12 +70,19 @@ Does NOT:
         });
     }
 
-    function buildDraft(form) {
+     function buildDraft(form) {
         const formData = new FormData(form);
-        const cartProducts =
-            typeof Cart !== "undefined" && typeof Cart.getItems === "function"
-                ? Cart.getItems()
-                : [];
+
+        if (
+            typeof OrderModal === "undefined" ||
+            typeof OrderModal.getItems !== "function"
+        ) {
+            throw new Error(
+                "OrderIntegration.buildDraft(): OrderModal.getItems() is not available.",
+            );
+        }
+
+        const orderProducts = OrderModal.getItems();
 
         return {
             customer_name: formData.get("customer_name"),
@@ -81,10 +90,10 @@ Does NOT:
             contact_preferences: formData.getAll("contact_preferences"),
             email: formData.get("email"),
             payment_method: formData.get("payment_method"),
-            items: cartProducts.map(product => ({
+            items: orderProducts.map((product) => ({
                 sku: product.sku || "",
-                quantity: 1
-            }))
+                quantity: 1,
+            })),
         };
     }
 
@@ -167,10 +176,10 @@ Does NOT:
                 OrderClient.resetCheckoutAttempt();
             }
 
-            console.log("PREVIA Order created:", result);
+            console.log("NewCatalog Order created:", result);
 
         } catch (error) {
-            console.error("PREVIA Order submission failed:", error);
+            console.error("NewCatalog Order submission failed:", error);
 
             const message =
                 error?.code === "IDEMPOTENCY_CONFLICT"
@@ -178,7 +187,7 @@ Does NOT:
                     : error?.code === "PRODUCT_NOT_AVAILABLE"
                         ? "Одна або декілька позицій вже заброньовані або продані. Оновіть каталог та спробуйте ще раз."
                         : error?.code === "AUTHENTICATION_ERROR"
-                            ? "Не вдалося підтвердити Telegram. Відкрийте PREVIA з Telegram та спробуйте ще раз."
+                            ? "Не вдалося підтвердити Telegram. Відкрийте NewCatalog через Telegram та спробуйте ще раз."
                             : "Не вдалося оформити замовлення. Спробуйте ще раз трохи пізніше.";
 
             setError(modal, message);

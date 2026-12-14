@@ -21,6 +21,12 @@ const CustomerClient = (() => {
 
     async function request(action, authentication) {
 
+        if (!API_URL) {
+            throw new Error(
+                "Customer API is not configured yet."
+            );
+        }
+
         const response =
             await fetch(API_URL, {
 

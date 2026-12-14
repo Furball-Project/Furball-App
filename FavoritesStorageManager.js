@@ -1,5 +1,5 @@
 /*
-PREVIA
+NewCatalog
 
 FavoritesStorageManager.js
 
@@ -8,25 +8,16 @@ Favorites Storage Manager
 Responsibility:
 
 - Select the active Favorites Storage Provider.
-- Use Identity to determine authentication state.
+- Provide customer identity when available.
 - Keep provider selection outside Favorites business logic.
 - Do not contain Favorites business logic.
 - Do not communicate with APIs directly.
 */
-
 const FavoritesStorageManager = (() => {
 
     function getProvider() {
-
-        if (Identity.isAuthenticated()) {
-
-            return CloudFavoritesStorage;
-
-        }
-
-        return LocalFavoritesStorage;
-
-    }
+    return LocalFavoritesStorage;
+}
 
     function getCustomerId() {
 

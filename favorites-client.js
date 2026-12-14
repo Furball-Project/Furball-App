@@ -1,5 +1,5 @@
 /*
-PREVIA
+NewCatalog
 
 favorites-client.js
 
@@ -7,8 +7,8 @@ Favorites Client
 
 Responsibility:
 
-- Communicate with PREVIA Core Favorites API.
-- Send authenticated Favorites requests to Core.
+- Communicate with the Favorites API.
+- Send authenticated Favorites requests.
 - Return Favorites data to Frontend.
 - Do not contain business logic.
 ==================================================
@@ -20,6 +20,12 @@ const FavoritesClient = (() => {
         Config.coreFavoritesApiUrl;
 
     async function request(action, authentication, data = {}) {
+
+                if (!API_URL) {
+            throw new Error(
+                "Favorites API is not configured yet."
+            );
+        }
 
         const response =
             await fetch(API_URL, {

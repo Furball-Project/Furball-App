@@ -1,5 +1,5 @@
 /* =========================================================
-   PREVIA Product
+Product
 Version: 1.0
 Status: Development
 ========================================================= */
@@ -12,7 +12,7 @@ const TIMELINE_START = 1970;
 
 const TIMELINE_END = 2020;
 
-const TELEGRAM_MANAGER_URL = "https://t.me/PREVIA_Get_info";
+const TELEGRAM_MANAGER_URL = "https://t.me/";
 
 /* =========================================
    Timeline Helpers
@@ -181,11 +181,10 @@ function getStatus(status) {
 
 function reserveProduct(productName) {
 
-    const telegramUsername = Config.telegramUsername;
-
-    const appUrl = `tg://resolve?domain=${telegramUsername}`;
-
-    const webUrl = `https://t.me/${telegramUsername}`;
+    alert(
+        "Telegram-контакт NewCatalog пока не настроен. " +
+        "Возможность резервирования будет доступна позже."
+    );
 
     window.location.href = appUrl;
 
@@ -201,47 +200,51 @@ function reserveProduct(productName) {
 
 }
 
-function showProduct(productId, source = null) {
-
-    currentView = "product";
-
-    if (source) {
-
-        setNavigationSource(source);
-
-    }
-
-    if (source === "search") {
-
-    Search.exitSearchMode();
-
-    document.getElementById("searchInput").value = "";
-
-    }
-
-    document.getElementById("home-new-products").innerHTML = "";
-
+function showProduct(productId, source = null, navigationOptions = {}) {
     const product = products.find(
         p => p.id === productId
     );
 
     if (!product) {
-
+        if (navigationOptions.restore) {
+            goHome();
+        } else if (source === "direct" || source === null) {
+            replaceCurrentScreen({ type: "home", params: {}, scroll: {} });
+        }
         return;
-
     }
 
+    const productScreen = {
+        type: "product",
+        params: { productId: product.id },
+        scroll: {}
+    };
+
+    if (navigationOptions.restore) {
+        currentScreen = cloneScreen(navigationOptions.screen || productScreen);
+        currentView = "product";
+        syncUrlForScreen(currentScreen);
+    } else if (source === "direct" || source === null) {
+        backStack = [];
+        replaceCurrentScreen(productScreen);
+    } else if (
+        currentScreen.type === "product" &&
+        currentScreen.params.productId === product.id
+    ) {
+        replaceCurrentScreen(productScreen);
+    } else {
+        navigateTo(productScreen);
+    }
+
+    currentView = "product";
+
+    if (source === "search") {
+        Search.suspendSearchMode();
+    }
+
+    document.getElementById("home-new-products").innerHTML = "";
+
     currentProduct = product;
-
-    history.replaceState(
-
-        null,
-
-        "",
-
-        `${window.location.pathname}?product=${product.id}`
-
-    );
 
     currentImages = product.images;
 
@@ -378,8 +381,10 @@ function showProduct(productId, source = null) {
         });
     }
 
-    content.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
+    if (!navigationOptions.restore) {
+        content.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
 }

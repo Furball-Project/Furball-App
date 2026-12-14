@@ -1,5 +1,5 @@
 /*
-PREVIA
+NewCatalog
 
 FavoritesStorage.js
 
