@@ -166,7 +166,7 @@ function renderScreenSnapshot(screen) {
     if (screen.type === "category") {
         const categoryRenderers = {
             jewelry: showJewelry,
-            Pet-Bed: showPet-Bed,
+            PetBed: showPetBed,
             bags: showBags,
             glasses: showGlasses,
             apparel: showApparel,
