@@ -8,7 +8,7 @@ const products = [
   {
     "id": "PV-0001",
     "sku": "W0001",
-    "category": "Годинники",
+    "category": "Лежак для тварин",
     "brand": "Китай",
     "name": "Лежак для котів",
     "currency": "EUR",
@@ -29,7 +29,7 @@ const products = [
   {
     "id": "PV-0002",
     "sku": "W0002",
-    "category": "Годинники",
+    "category": "Лежак для тварин",
     "brand": "Китай",
     "name": "Подушка з бавовни",
     "currency": "EUR",
@@ -49,7 +49,7 @@ const products = [
   {
     "id": "PV-0003",
     "sku": "W0003",
-    "category": "Годинники",
+    "category": "Лежак для тварин",
     "brand": "Китай",
     "name": "Лежак для котів та собак з велюру",
     "currency": "EUR",
@@ -69,7 +69,7 @@ const products = [
   {
     "id": "PV-0004",
     "sku": "W0004",
-    "category": "Годинники",
+    "category": "Лежак для тварин",
     "brand": "Китай",
     "name": "Лежанка для собак з ортопедичним матрацом із піни з ефектом пам'яті",
     "currency": "EUR",

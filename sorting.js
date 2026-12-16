@@ -11,7 +11,7 @@ const Sorting = (() => {
   let panelOpen = false;
 
   const SUPPORTED_CATEGORIES = new Set([
-    "watches",
+    "Pet-Bed",
     "jewelry",
     "bags",
     "glasses",

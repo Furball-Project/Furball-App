@@ -7,8 +7,8 @@ Status: Development
 */
 
 function updateCounters() {
-  document.getElementById("watches-count").innerHTML = `
-    <div class="category-title">WATCHES</div>
+  document.getElementById("Pet-Bed-count").innerHTML = `
+    <div class="category-title">Pet-Bed</div>
     `;
 
   document.getElementById("jewelry-count").innerHTML = `
