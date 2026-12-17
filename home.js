@@ -11,8 +11,8 @@ function updateCounters() {
     <div class="category-title">PetBed</div>
     `;
 
-  document.getElementById("jewelry-count").innerHTML = `
-    <div class="category-title">JEWELRY</div>
+  document.getElementById("PetToys-count").innerHTML = `
+    <div class="category-title">PetToys</div>
     `;
 
   document.getElementById("new-count").innerHTML = `

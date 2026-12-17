@@ -12,7 +12,7 @@ Status: Development
 
 let subcategoryScroll = {
   PetBed: 0,
-  jewelry: 0,
+  PetToys: 0,
   bags: 0,
   glasses: 0,
   apparel: 0,
@@ -55,7 +55,7 @@ function restoreSubcategoryScroll(type) {
 
 function resetSubcategoryScroll() {
   subcategoryScroll.PetBed = 0;
-  subcategoryScroll.jewelry = 0;
+  subcategoryScroll.PetToys = 0;
   subcategoryScroll.bags = 0;
   subcategoryScroll.glasses = 0;
   subcategoryScroll.apparel = 0;
@@ -72,13 +72,13 @@ function isNewProduct(product) {
   return diffDays <= 7;
 }
 
-function showJewelry(brand = "ALL", navigationMode = "auto") {
+function showPetToys(brand = "ALL", navigationMode = "auto") {
   beginListScreen(
-    { type: "category", params: { category: "jewelry", brand } },
+    { type: "category", params: { category: "PetToys", brand } },
     navigationMode,
   );
   currentView = "category";
-  currentCategory = () => showJewelry(brand);
+  currentCategory = () => showPetToys(brand);
   document.getElementById("home-new-products").innerHTML = "";
 
   if (navigationMode !== "restore") scrollToCatalog();
@@ -88,9 +88,9 @@ function showJewelry(brand = "ALL", navigationMode = "auto") {
 
   const content = document.getElementById("content");
 
-  const jewelry = Sorting.apply(products
+  const PetToys = Sorting.apply(products
     .filter((product) => {
-      if (product.category !== "Прикраси") {
+      if (product.category !== "PetToys") {
         return false;
       }
 
@@ -102,14 +102,14 @@ function showJewelry(brand = "ALL", navigationMode = "auto") {
     })
     .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded)));
 
-  const jewelryBrands = products.filter(
-    (product) => product.category === "Прикраси",
+  const PetToysBrands = products.filter(
+    (product) => product.category === "PetToys",
   );
 
   const brands = [
     ...new Set(
       products
-        .filter((product) => product.category === "Прикраси")
+        .filter((product) => product.category === "PetToys")
         .map((product) => product.brand.trim()),
     ),
   ].sort((a, b) => a.localeCompare(b));
@@ -121,7 +121,7 @@ function showJewelry(brand = "ALL", navigationMode = "auto") {
 
     <div
         class="subcategory-btn all-btn ${brand === "ALL" ? "active" : ""}"
-        onclick="showJewelry('ALL')">
+        onclick="showPetToys('ALL')">
 
         ALL
 
@@ -133,7 +133,7 @@ function showJewelry(brand = "ALL", navigationMode = "auto") {
 
         <div
             class="subcategory-btn ${brand === item ? "active" : ""}"
-            onclick="showJewelry('${item}')">
+            onclick="showPetToys('${item}')">
 
             ${item}
 
@@ -146,11 +146,11 @@ function showJewelry(brand = "ALL", navigationMode = "auto") {
 </div>
 
 </div>
-    <h2>JEWELRY</h2>
+    <h2>PetToys</h2>
     <div class="products-grid">
 `;
 
-  jewelry.forEach((product) => {
+  PetToys.forEach((product) => {
     html += renderProductCard(product);
   });
 
@@ -158,7 +158,7 @@ function showJewelry(brand = "ALL", navigationMode = "auto") {
 
   content.innerHTML = html;
 
-  restoreSubcategoryScroll("jewelry");
+  restoreSubcategoryScroll("PetToys");
 }
 
 function showPetBed(brand = "ALL", navigationMode = "auto") {
