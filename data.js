@@ -1,7 +1,7 @@
 const exchangeRate = {
-  "eurToUah": 49.01,
+  "eurToUah": 48.771,
   "source": "Monobank",
-  "updated": "2026-12-18"
+  "updated": "2026-12-19"
 };
 
 const products = [
@@ -126,6 +126,28 @@ const products = [
     "images": [
       "images/T0002/1.webp",
       "images/T0002/2.webp"
+    ]
+  },
+  {
+    "id": "PV-0007",
+    "sku": "B0001",
+    "category": "PetBowls",
+    "brand": "PETKIT",
+    "name": "Миска PETKIT FRESH NANO-METAL",
+    "currency": "EUR",
+    "price": 30,
+    "sale": false,
+    "salePercent": "",
+    "oldPrice": "",
+    "status": "available",
+    "dateAdded": "",
+    "eraFrom": "",
+    "eraTo": "",
+    "description": "У металевій подвійній мисці PETKIT Fresh Nano, що регулюється, розрахований оптимальний кут нахилу для домашніх улюбленців під час годування, що допомагає їм розвивати здорові харчові звички. Дві миски, підняті на потрібну висоту, дозволяють вашому коту/дрібному собаці сидіти прямо під час їжі, надаючи шлунку достатньо місця для належного перетравлення їжі. Кут нахилу 15° зручний для плоских котів.",
+    "images": [
+      "images/B0001/1.webp",
+      "images/B0001/2.webp",
+      "images/B0001/3.webp"
     ]
   }
 ];
