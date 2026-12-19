@@ -13,7 +13,7 @@ const Sorting = (() => {
   const SUPPORTED_CATEGORIES = new Set([
     "PetBed",
     "PetToys",
-    "bags",
+    "PetBowls",
     "glasses",
     "apparel",
     "decor",

@@ -167,7 +167,7 @@ function renderScreenSnapshot(screen) {
         const categoryRenderers = {
             PetToys: showPetToys,
             PetBed: showPetBed,
-            bags: showBags,
+            PetBowls: showPetBowls,
             glasses: showGlasses,
             apparel: showApparel,
             decor: showDecor,
