@@ -73,5 +73,28 @@
       "mimeType": "image/webp",
       "updated": "2026-12-18T14:10:51.950Z"
     }
+  ],
+  "B0001": [
+    {
+      "id": "14ZamGvJCZD22dlYrhQ4bGpw_VrJYC_25",
+      "name": "1.webp",
+      "size": 17708,
+      "mimeType": "image/webp",
+      "updated": "2026-12-19T15:17:06.379Z"
+    },
+    {
+      "id": "1OdulT8NM_rrmuED6Y0gZBfLtUXJua2rW",
+      "name": "2.webp",
+      "size": 8488,
+      "mimeType": "image/webp",
+      "updated": "2026-12-19T15:17:04.742Z"
+    },
+    {
+      "id": "1BpyK0MCADgOGMgYF13ngdD51B5QxPNE7",
+      "name": "3.webp",
+      "size": 18426,
+      "mimeType": "image/webp",
+      "updated": "2026-12-19T15:17:03.134Z"
+    }
   ]
 }
