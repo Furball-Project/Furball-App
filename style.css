@@ -210,9 +210,24 @@ h2{
     transition:0.3s;
 }
 
+/* Native product link covering the non-interactive card area */
+.card-product-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.card-product-link:focus-visible::after {
+    outline: 2px solid #8b7137;
+    outline-offset: -4px;
+    border-radius: 8px;
+}
+
 .sale-badge{
 
     position:absolute;
+    pointer-events:none;
 
     top:6px;
     left:6px;
@@ -248,6 +263,7 @@ h2{
 .favorite-button{
 
     position:absolute;
+    z-index:2;
 
     top:16px;
 
@@ -1463,6 +1479,8 @@ img{
 
     align-items:center;
 
+    overscroll-behavior:contain;
+
 }
 
 .lightbox-image {
@@ -1473,14 +1491,17 @@ img{
     border-radius: 10px;
     box-shadow: 0 0 35px rgba(0, 0, 0, .45);
     cursor: zoom-in; /* Курсор лупы с плюсом */
-    touch-action: none; /* Отключает дергание экрана в Telegram при движении пальцем */
-    transition: opacity .22s ease, transform .22s ease;
-    animation: zoomIn .18s ease;
+    touch-action: pan-y; /* Сохраняет стандартные вертикальные жесты на обычном фото */
+    will-change: opacity, transform;
+    backface-visibility: hidden;
+    transition: opacity .22s ease-in-out,
+                transform .22s ease-in-out;
 }
 
 .lightbox-image.zoomed {
     transform: scale(2.5); /* Увеличение в 2.5 раза */
     cursor: zoom-out; /* Курсор лупы с минусом */
+    touch-action: none; /* Блокирует дергание экрана при панорамировании лупы */
     transition: transform .15s ease-out;
 }
 
@@ -1617,32 +1638,29 @@ img{
 
 }
 
-@keyframes zoomIn{
-
-    from{
-
-        transform:scale(.94);
-
-        opacity:0;
-
-    }
-
-    to{
-
-        transform:scale(1);
-
-        opacity:1;
-
-    }
-
+.lightbox-image.fade {
+    opacity: 0;
+    transform: scale(1);
 }
 
-.lightbox-image.fade{
+.lightbox-image.slide-out-left {
+    opacity: 0;
+    transform: translateX(-48px);
+}
 
-    opacity:0;
+.lightbox-image.slide-in-right {
+    opacity: 0;
+    transform: translateX(48px);
+}
 
-    transform:scale(.98);
+.lightbox-image.slide-out-right {
+    opacity: 0;
+    transform: translateX(48px);
+}
 
+.lightbox-image.slide-in-left {
+    opacity: 0;
+    transform: translateX(-48px);
 }
 
 /* =========================================
@@ -1929,6 +1947,9 @@ body:not(.light-theme) .instagram-link{
 
 .related-card{
 
+    display:block;
+    color:inherit;
+    text-decoration:none;
     flex:0 0 auto;
 
     width:135px;
@@ -2254,6 +2275,32 @@ body:not(.light-theme) .instagram-link{
 
     z-index:3000;
 
+}
+
+.immerse-modal.delivery-modal-over-order {
+    z-index: 12000;
+}
+
+#order-form .order-terms {
+    display: block;
+    margin: 14px 0;
+    line-height: 1.4;
+}
+
+#order-form .order-terms input[type="checkbox"] {
+    display: inline-block;
+    width: 14px !important;
+    height: 14px !important;
+    min-width: 14px;
+    max-width: 14px;
+    padding: 0 !important;
+    margin: 0 6px 0 0;
+    vertical-align: -2px;
+}
+
+#order-form .order-terms span,
+#order-form .order-terms a {
+    display: inline;
 }
 
 .immerse-window{
@@ -3888,6 +3935,8 @@ body.order-modal-open {
 /* Cart button — responsive sizing */
 
 .products-grid > .card > .cart-add-button {
+    position: relative;
+    z-index: 2;
     flex: 0 0 auto;
     width: 100%;
     max-width: 190px;
@@ -3935,7 +3984,7 @@ body.order-modal-open {
 
     /* Product title */
     .products-grid > .card > h3 {
-        font-size: 19px;
+        font-size: 18px;
         line-height: 1.2;
         margin: 4px 0 4px;
     }
