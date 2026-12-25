@@ -1,17 +1,17 @@
 # Navigation Back Stack — Completion Report
 
-**Project:** PREVIA Vintage App
-**Repository:** `Previa-Vintage-App`
+**Project:** NewCatalog Vintage App
+**Repository:** `NewCatalog-Vintage-App`
 **Feature branch:** `feature/navigation-back-stack`
 **Target branch:** `main`
 **Status:** Completed and accepted
-**Pull Request:** [#8 — feat: add navigation back stack for PREVIA](https://github.com/restforeverything2025-eng/Previa-Vintage-App/pull/8)
+**Pull Request:** [#8 — feat: add navigation back stack for NewCatalog](https://github.com/restforeverything2025-eng/NewCatalog-Vintage-App/pull/8)
 
 ---
 
 ## 1. Objective
 
-The Navigation Back Stack project was initiated to establish predictable internal navigation throughout the PREVIA Vintage App, particularly when the application is used as a Telegram Mini App on mobile devices.
+The Navigation Back Stack project was initiated to establish predictable internal navigation throughout the NewCatalog Vintage App, particularly when the application is used as a Telegram Mini App on mobile devices.
 
 The original problem was that Android's horizontal edge-swipe gesture could minimize or close the Telegram Mini App instead of returning the user to the previous screen inside the catalog.
 
@@ -287,7 +287,7 @@ The work was merged through:
 
 **Pull Request #8**
 
-[https://github.com/restforeverything2025-eng/Previa-Vintage-App/pull/8](https://github.com/restforeverything2025-eng/Previa-Vintage-App/pull/8)
+[https://github.com/restforeverything2025-eng/NewCatalog-Vintage-App/pull/8](https://github.com/restforeverything2025-eng/NewCatalog-Vintage-App/pull/8)
 
 ### Final commits
 

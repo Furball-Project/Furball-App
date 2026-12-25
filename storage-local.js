@@ -1,6 +1,6 @@
 /*
 ==================================================
-PREVIA
+NewCatalog
 
 storage-local.js
 

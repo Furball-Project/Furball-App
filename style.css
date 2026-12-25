@@ -33,10 +33,22 @@ h2{
 
     letter-spacing:2px;
 
-    color:#B6B845;
+    color:#F5EFE2;
 
     margin-bottom:25px;
 
+}
+
+.product-card h2{
+    color:#4A1C24;
+}
+
+body.light-theme h2{
+    color:#2B2320;
+}
+
+#cart-title {
+    color: #2B2320;
 }
 
 .subtitle{
@@ -45,16 +57,20 @@ h2{
 
     font-family:'Cinzel', serif;
 
-    font-size:18px;
+    font-size:17px;
 
     letter-spacing:1px;
 
-    color:#6d5b42;
+    color:#F5EFE2;
 
     margin-top:8px;
 
     margin-bottom:20px;
 
+}
+
+body.light-theme .subtitle{
+    color:#2B2320;
 }
 
 .categories{
@@ -124,7 +140,7 @@ h2{
     #630000
 );
 
-    border:1px solid #b89c52;
+    border:1px solid #F5EFE2;
 
     box-shadow:
         0 6px 12px rgba(0,0,0,0.15);
@@ -890,8 +906,12 @@ body.light-theme .catalog-sort-cancel{
     color:#b42318;
 
 }
+
 .banner-picture {
     display: block;
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
     width: calc(100% - 64px);
     margin: 24px 32px 12px;
 }
@@ -922,7 +942,7 @@ body.light-theme .catalog-sort-cancel{
 
     letter-spacing:1.5px;
 
-    color:#B6B845;
+    color:#F5EFE2;
 
 }
 .product-price{
@@ -1070,9 +1090,9 @@ body.light-theme .catalog-sort-cancel{
 
     background:#181717;
 
-    border:2px solid #c9a25b;
+    border:2px solid #F5EFE2;
 
-    color:#B6B845;
+    color:#F5EFE2;
 
     font-family:'Cormorant Garamond', serif;
 
@@ -1113,6 +1133,22 @@ body.light-theme .catalog-sort-cancel{
 
 }
 
+@media (max-width: 480px) {
+    .home-container {
+        gap: 8px;
+        margin: 14px 12px 18px;
+    }
+
+    .home-btn {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+        height: 48px;
+        padding: 0 10px;
+        font-size: 16.5px;
+    }
+}
+
 @media (hover: hover) and (pointer: fine){
 
     .home-btn:hover{
@@ -1135,7 +1171,7 @@ body.light-theme .catalog-sort-cancel{
 
     text-align:center;
 
-    color:#c9a25b;
+    color:#F5EFE2;
 
     font-size:22px;
 
@@ -1293,9 +1329,9 @@ img{
 
     background:#630000;
 
-    color:#e6c98b;
+    color:#F5EFE2;
 
-    border:2px solid #c9a25b;
+    border:2px solid #F5EFE2;
 
     font-size:14px;
 
@@ -1323,7 +1359,7 @@ img{
 
     color:#f2d08a;
 
-    border-color:#f2d08a;
+    border-color:#F5EFE2;
 
 }
 
@@ -1499,7 +1535,7 @@ img{
 }
 
 .lightbox-image.zoomed {
-    transform: scale(2.5); /* Увеличение в 2.5 раза */
+    transform: scale(1.8); /* Увеличение в 1.8 раза */
     cursor: zoom-out; /* Курсор лупы с минусом */
     touch-action: none; /* Блокирует дергание экрана при панорамировании лупы */
     transition: transform .15s ease-out;
@@ -1664,7 +1700,7 @@ img{
 }
 
 /* =========================================
-   PREVIA Search 2.0
+   NewCatalog Search 2.0
 ========================================= */
 
 body.search-mode .container {
@@ -1770,7 +1806,7 @@ body.search-mode #search-screen {
 }
 
 /* =========================================
-   PREVIA Links Hub
+   NewCatalog Links Hub
 ========================================= */
 
 .links-hub{
@@ -1797,13 +1833,17 @@ body.search-mode #search-screen {
 
 .links-hub-title {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 20px;           /* Чуть крупнее (было 18px), чтобы не терялся в Telegram */
+    font-size: 22px;           /* Чуть крупнее (было 18px), чтобы не терялся в Telegram */
     font-weight: 700;          /* Максимальная чёткость линий (было 600) */
     letter-spacing: 3.5px;     /* Чуть шире воздух между буквами под заглавный регистр */
     text-transform: uppercase; /* Делает заголовок визуально плотнее и благороднее */
     line-height: 1.3;          /* Защита от слипания строк, если заголовок перенесётся */
-    color: #4C5409;
+    color: #F5EFE2;
     margin-bottom: 22px;
+}
+
+body.light-theme .links-hub-title {
+    color: #2B2320;
 }
 
 .social-links{
@@ -1893,7 +1933,7 @@ body:not(.light-theme) .instagram-link{
 .links-pages a {
     font-family: 'Cormorant Garamond', serif;
     text-decoration: none;
-    color: #7c603c;
+    color: #F5EFE2;
     font-size: 16px;      /* Компенсируем миниатюрность шрифта (визуально как 15px в Arial) */
     font-weight: 600;     /* Делаем линии чуть плотнее для комфортного чтения */
     letter-spacing: 0.5px;/* Лёгкий воздух, чтобы тонкие засечки не слипались */
@@ -1901,6 +1941,9 @@ body:not(.light-theme) .instagram-link{
     transition: .25s;
 }
 
+body.light-theme .links-pages a {
+    color: #2B2320;
+}
 .links-pages a:hover{
 
     color:#b88c32;
@@ -1914,7 +1957,7 @@ body:not(.light-theme) .instagram-link{
 }
 
 /* =========================================
-   PREVIA Related Products
+   NewCatalog Related Products
 ========================================= */
 
 .related-products{
@@ -2433,7 +2476,7 @@ body:not(.light-theme) .instagram-link{
 }
 
 /* =========================================
-   PREVIA Theme Switcher
+   NewCatalog Theme Switcher
 ========================================= */
 
 .theme-bar{
@@ -2511,12 +2554,12 @@ body:not(.light-theme) .instagram-link{
 }
 
 /* =========================================
-   PREVIA Light Theme
+   NewCatalog Light Theme
 ========================================= */
 
 body.light-theme{
 
-    background:#fff2d6;
+    background:#e2e0e0;
 
     color:#2a2723;
 
@@ -2619,7 +2662,7 @@ body.light-theme .footer{
 }
 
 /* =========================================
-   PREVIA Daily Info
+   NewCatalog Daily Info
 ========================================= */
 
 .daily-info{
@@ -2702,6 +2745,40 @@ body:not(.light-theme) .daily-date{
 
 }
 
+.daily-text::before{
+
+    content:"Вінтажний факт дня";
+
+    display:block;
+
+    width:fit-content;
+
+    margin:0 auto 7px;
+
+    padding:0 10px 5px;
+
+    border-bottom:1px solid rgba(119, 8, 73, 0.3);
+
+    font-family:'Cormorant Garamond', serif; /* или твой выбранный шрифт */
+
+    font-size:11.5px;
+
+    font-weight:600;
+
+    letter-spacing:1.8px;
+
+    text-transform:uppercase;
+
+    opacity:0.92;
+
+}
+
+body:not(.light-theme) .daily-text::before{
+
+    border-bottom-color:rgba(199, 170, 106, 0.48);
+
+}
+
 body:not(.light-theme) .daily-date,
 body:not(.light-theme) .daily-text{
 
@@ -2710,7 +2787,7 @@ body:not(.light-theme) .daily-text{
 }
 
 /* ============================================================
-   PREVIA ORDER MODAL
+   NewCatalog ORDER MODAL
    ============================================================ */
 
 .order-modal {
@@ -2991,7 +3068,7 @@ body.order-modal-open {
 }
 
 /* ============================================================
-   PREVIA ORDER BUILDER
+   NewCatalog ORDER BUILDER
    ============================================================ */
 
  .order-step-title {
@@ -3247,7 +3324,7 @@ body.order-modal-open {
 }
 
 /* ============================================================
-   PREVIA ORDER BUILDER — STEPS
+   NewCatalog ORDER BUILDER — STEPS
    ============================================================ */
 
 .order-step {
@@ -3412,7 +3489,7 @@ body.order-modal-open {
 }
 
 /* =========================================
-   PREVIA Order Modal — unified cart style
+   NewCatalog Order Modal — unified cart style
 ========================================= */
 
 .order-modal {
@@ -3863,11 +3940,16 @@ body.order-modal-open {
 
 .website-link a,
 .website-link a:visited {
-    color: #C49A4A;
+    color: #F5EFE2;
     text-decoration: none;
-    font-size: 15px;
+    font-size: 17px;
     letter-spacing: 0.5px;
     transition: color 0.2s ease;
+}
+
+body.light-theme .website-link a,
+.website-link a:visited {
+    color: #2B2320;
 }
 
 .website-link a:hover {
@@ -3876,7 +3958,7 @@ body.order-modal-open {
 
 
 /* =========================================
-   PREVIA — Product Grid Card Alignment
+   NewCatalog — Product Grid Card Alignment
    Scope: main product cards only
 ========================================= */
 
@@ -4001,4 +4083,119 @@ body.order-modal-open {
         margin-top: 6px;
     }
 
+}
+
+/* =========================================
+   NewCatalog Subtle Gold Shimmer (Banner & Primary CTA)
+========================================= */
+
+.banner-picture::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    will-change: transform;
+    background: linear-gradient(
+        115deg,
+        transparent 32%,
+        rgba(228, 194, 122, 0.14) 50%,
+        transparent 68%
+    );
+    transform: translateX(-120%);
+    animation: NewCatalogGoldShimmer 8s ease-in-out infinite;
+}
+
+.product-action-button:not(.secondary):not(:disabled):not(.in-cart),
+.cart-add-button:not(.in-cart) {
+    position: relative;
+    overflow: hidden;
+}
+
+.product-action-button:not(.secondary):not(:disabled):not(.in-cart)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    will-change: transform;
+    background: linear-gradient(
+        115deg,
+        transparent 30%,
+        rgba(245, 217, 165, 0.22) 50%,
+        transparent 70%
+    );
+    transform: translateX(-120%);
+    animation: NewCatalogGoldShimmer 6.5s ease-in-out infinite;
+}
+
+/* Для кнопок в сетке — тише и реже, чтобы не рябило */
+.cart-add-button:not(.in-cart)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    will-change: transform;
+    background: linear-gradient(
+        115deg,
+        transparent 32%,
+        rgba(245, 217, 165, 0.14) 50%,
+        transparent 68%
+    );
+    transform: translateX(-120%);
+    animation: NewCatalogGoldShimmer 9.5s ease-in-out infinite;
+}
+
+/* Чуть мягче на светлой теме (при желании можно подкрутить прозрачность отдельно) */
+body.light-theme .banner-picture::after {
+    background: linear-gradient(
+        115deg,
+        transparent 32%,
+        rgba(245, 224, 178, 0.18) 50%,
+        transparent 68%
+    );
+}
+
+@keyframes NewCatalogGoldShimmer {
+    0%, 72% {
+        transform: translateX(-120%);
+    }
+    100% {
+        transform: translateX(120%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .banner-picture::after,
+    .product-action-button::after,
+    .cart-add-button::after {
+        animation: none;
+    }
+}
+
+/* =========================================
+   NewCatalog Archive
+========================================= */
+
+.archive-subtitle {
+    margin: -14px auto 24px;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    letter-spacing: 0.6px;
+    color: rgba(245, 239, 226, 0.72);
+}
+
+body.light-theme .archive-subtitle {
+    color: rgba(74, 28, 36, 0.72);
+}
+
+.archive-view .card img {
+    filter: saturate(0.6) brightness(0.92);
+    transition: filter 0.25s ease;
+}
+
+@media (hover: hover) {
+    .archive-view .card:hover img {
+        filter: saturate(1);
+    }
 }

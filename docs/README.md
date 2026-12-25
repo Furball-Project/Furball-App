@@ -1,10 +1,10 @@
-﻿# PREVIA Vintage App
+﻿# NewCatalog Vintage App
 
-Frontend of the PREVIA ecosystem.
+Frontend of the NewCatalog ecosystem.
 
-PREVIA Vintage App is a lightweight storefront for publishing vintage watches and jewelry.
+NewCatalog Vintage App is a lightweight storefront for publishing vintage watches and jewelry.
 
-The application is generated from PREVIA CMS and published automatically through GitHub Pages.
+The application is generated from NewCatalog CMS and published automatically through GitHub Pages.
 
 ## Features
 
@@ -19,15 +19,15 @@ The application is generated from PREVIA CMS and published automatically through
 - Search
 - Image gallery
 - Era Timeline
-- Automatic data publishing from PREVIA CMS
+- Automatic data publishing from NewCatalog CMS
 
 ## Architecture
 
-PREVIA follows a modular architecture.
+NewCatalog follows a modular architecture.
 
 Each module has a single responsibility.
 
-The application receives all product data from PREVIA CMS.
+The application receives all product data from NewCatalog CMS.
 
 The storefront has two major runtime layers:
 
@@ -100,9 +100,9 @@ Vintage App
     ↓
 FavoritesClient
     ↓
-PREVIA Core
+NewCatalog Core
     ↓
-PREVIA CMS
+NewCatalog CMS
     ↓
 Google Sheets
 ```
@@ -128,7 +128,7 @@ Important architecture documents:
 
 This repository contains only the public storefront.
 
-Content management, validation, publishing and media synchronization are performed by PREVIA CMS.
+Content management, validation, publishing and media synchronization are performed by NewCatalog CMS.
 
 ---
 

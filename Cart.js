@@ -1,11 +1,11 @@
 /* =========================================
-   PREVIA Cart
+   NewCatalog Cart
    Stage 1: local cart only
    No Order/Core/CMS integration yet.
 ========================================= */
 
-const CART_STORAGE_KEY = "previa_cart_v1";
-const CART_MAX_ITEMS = 3;
+const CART_STORAGE_KEY = "NewCatalog_cart_v1";
+const CART_MAX_ITEMS = 5;
 
 const Cart = (() => {
     let itemIds = load();
@@ -16,7 +16,7 @@ const Cart = (() => {
             const parsed = JSON.parse(raw || "[]");
             return Array.isArray(parsed) ? [...new Set(parsed)] : [];
         } catch (error) {
-            console.warn("PREVIA Cart: failed to load cart", error);
+            console.warn("NewCatalog Cart: failed to load cart", error);
             return [];
         }
     }
@@ -53,7 +53,7 @@ const Cart = (() => {
 
         if (itemIds.length >= CART_MAX_ITEMS) {
             if (typeof showToast === "function") {
-                showToast(`У кошику максимум ${CART_MAX_ITEMS} товари`);
+                showToast(`У кошику максимум ${CART_MAX_ITEMS} товарів`);
             }
             return false;
         }
@@ -61,6 +61,10 @@ const Cart = (() => {
         itemIds.push(product.id);
         persist();
         refreshUI();
+
+        if (typeof TelegramBridge !== "undefined" && typeof TelegramBridge.haptic === "function") {
+            TelegramBridge.haptic("medium");
+        }
 
         if (typeof showToast === "function") {
             showToast("Товар додано до кошика");
@@ -261,10 +265,10 @@ const Cart = (() => {
 }
 
     function injectStyles() {
-        if (document.getElementById("previa-cart-styles")) return;
+        if (document.getElementById("NewCatalog-cart-styles")) return;
 
         const style = document.createElement("style");
-        style.id = "previa-cart-styles";
+        style.id = "NewCatalog-cart-styles";
         style.textContent = `
             body.cart-open { overflow: hidden; }
 
@@ -316,9 +320,9 @@ const Cart = (() => {
             .cart-empty {
                 text-align: center;
                 padding: 45px 10px;
-                color: #6d5b42;
+                color: #2B2320;
                 font-family: 'Cormorant Garamond', serif;
-                font-size: 21px;
+                font-size: 26px;
             }
 
             .cart-item {

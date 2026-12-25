@@ -1,6 +1,6 @@
 /**
  * ============================================================
- * PREVIA
+ * NewCatalog
  * OrderModal.js
  *
  * Responsibility:
@@ -250,6 +250,27 @@ const OrderModal = (() => {
 
                         </label>
 
+                        <div class="order-terms">
+
+                           <input
+                               type="checkbox"
+                               id="order-terms-agreement"
+                               name="terms_agreement"
+                               required
+                           >
+
+                           <span>
+                               Я ознайомився(-лася) та погоджуюся з
+                           </span>
+
+                           <a
+                               href="#"
+                               class="order-terms-link"
+                           >
+                               умовами покупки, оплати й доставки NewCatalog
+                           </a>
+
+                        </div>
 
                         <div class="order-form-actions">
 
@@ -431,7 +452,6 @@ const OrderModal = (() => {
         }
     );
 
-
         modal
             .querySelector(
                 "#order-form"
@@ -441,6 +461,22 @@ const OrderModal = (() => {
                 handleSubmit
             );
 
+        modal
+            .querySelector(
+                ".order-terms-link"
+            )
+            .addEventListener(
+                "click",
+                event => {
+
+                    event.preventDefault();
+
+                    if (typeof showDelivery === "function") {
+                        showDelivery({ aboveOrder: true });
+                    }
+
+                }
+            );
 
         modal
             .querySelector(
@@ -1139,7 +1175,7 @@ function findProductBySku(productCode) {
      };
 
         console.log(
-            "PREVIA Order Builder:",
+            "NewCatalog Order Builder:",
             orderDraft
         );
 
@@ -1157,6 +1193,9 @@ function findProductBySku(productCode) {
 
     }
 
+    if (typeof TelegramBridge !== "undefined" && typeof TelegramBridge.haptic === "function") {
+        TelegramBridge.haptic("success");
+    }
 
     /*
     =========================================

@@ -28,7 +28,7 @@ Customer Platform Architecture
 
 ## 1. Purpose
 
-Customer Platform extends PREVIA beyond a traditional boutique.
+Customer Platform extends NewCatalog beyond a traditional boutique.
 
 Its purpose is to provide every customer with a persistent personal experience across all devices while keeping the boutique simple, fast and privacy-friendly.
 
@@ -38,7 +38,7 @@ The platform is designed around independent modules with clear responsibilities 
 
 ## 2. Design Principles
 
-The Customer Platform follows the core architectural principles of PREVIA.
+The Customer Platform follows the core architectural principles of NewCatalog.
 
 - One Module = One Responsibility.
 - Loose coupling between modules.
@@ -93,7 +93,7 @@ Responsibilities:
 - receive Telegram customer data;
 - convert Telegram response into Customer;
 - notify Telegram that the Mini App is ready;
-- never contain PREVIA business logic.
+- never contain NewCatalog business logic.
 
 The application uses:
 
@@ -107,7 +107,7 @@ as the centralized Telegram Mini App readiness entry point.
 
 ## 6. Customer Domain
 
-Customer represents the PREVIA business entity.
+Customer represents the NewCatalog business entity.
 
 Initially Customer contains:
 
@@ -140,9 +140,9 @@ CloudFavoritesStorage
     ↓
 FavoritesClient
     ↓
-PREVIA Core
+NewCatalog Core
     ↓
-PREVIA CMS
+NewCatalog CMS
     ↓
 Google Sheets
 ```
@@ -376,14 +376,14 @@ Future modules should follow the same architectural principles without changing 
 
 Проверена полная цепочка:
 
-Telegram  
-→ TelegramBridge  
-→ CustomerClient  
-→ Customer  
-→ Identity  
-→ FavoritesStorageManager  
-→ CloudFavoritesStorage  
-→ Favorites  
+Telegram
+→ TelegramBridge
+→ CustomerClient
+→ Customer
+→ Identity
+→ FavoritesStorageManager
+→ CloudFavoritesStorage
+→ Favorites
 → Google Sheets
 
 Результат: **PASSED**.

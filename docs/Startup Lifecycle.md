@@ -1,8 +1,8 @@
-# PREVIA Startup Lifecycle
+# NewCatalog Startup Lifecycle
 
 ## Purpose
 
-This document describes how PREVIA Vintage App starts, becomes interactive and initializes customer personalization.
+This document describes how NewCatalog Vintage App starts, becomes interactive and initializes customer personalization.
 
 The startup lifecycle is intentionally divided into two independent readiness boundaries:
 
@@ -187,7 +187,7 @@ localStorage
 The browser key is:
 
 ```
-previa-favorites
+NewCatalog-favorites
 ```
 
 ## Authenticated user
@@ -201,9 +201,9 @@ CloudFavoritesStorage
     ↓
 FavoritesClient
     ↓
-PREVIA Core
+NewCatalog Core
     ↓
-PREVIA CMS
+NewCatalog CMS
     ↓
 Google Sheets
 ```
@@ -409,7 +409,7 @@ This is especially important after manual Customer Platform login.
 
 # 12. Automatic Telegram Mini App Restoration
 
-When PREVIA starts inside Telegram Mini App, the application attempts to restore an existing Customer.
+When NewCatalog starts inside Telegram Mini App, the application attempts to restore an existing Customer.
 
 The sequence is:
 
@@ -516,7 +516,7 @@ This route is part of the public UI startup and does not depend on Customer rest
 The application provides diagnostic helpers:
 
 ```
-window.testPreviaStartup()
+window.testNewCatalogStartup()
 ```
 
 and:
@@ -525,7 +525,7 @@ and:
 window.testFavoritesReadiness()
 ```
 
-`testPreviaStartup()` reports:
+`testNewCatalogStartup()` reports:
 
 - UI readiness;
 - Favorites state;
@@ -562,7 +562,7 @@ The tested environment included:
 Telegram WebView
 Android device
 Telegram Mini App
-PREVIA Vintage App
+NewCatalog Vintage App
 ```
 
 The real device reported:

@@ -1,9 +1,9 @@
 /* =========================================
-   PREVIA Catalog Sorting — Stage 1A
+   NewCatalog Catalog Sorting — Stage 1A
 ========================================= */
 
 const Sorting = (() => {
-  const STORAGE_KEY = "previa_catalog_sort";
+  const STORAGE_KEY = "NewCatalog_catalog_sort";
   const MODES = ["default", "date-desc", "price-asc", "price-desc"];
 
   let activeMode = readStoredMode();

@@ -1,6 +1,6 @@
 /*
 =========================================================
-PREVIA Related Products
+NewCatalog Related Products
 Version: 1.0
 Status: Development
 =========================================================

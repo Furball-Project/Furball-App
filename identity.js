@@ -1,6 +1,6 @@
 /*
 ==================================================
-PREVIA
+NewCatalog
 
 identity.js
 
@@ -38,7 +38,7 @@ const Identity = (() => {
     currentIdentity = identity;
 
     }
-     
+
     function clear() {
 
     currentIdentity = null;
@@ -50,7 +50,7 @@ const Identity = (() => {
         setCurrent,
         clear,
         isAuthenticated
-        
+
     };
 
 })();

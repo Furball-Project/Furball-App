@@ -16,7 +16,7 @@ VS Code <--- git pull --- GitHub
 
 GitHub Pages
     |
-PREVIA Vintage App
+NewCatalog Vintage App
     |
     +---------------------------+
     |                           |
@@ -74,9 +74,9 @@ TelegramBridge
     |
 CustomerClient
     |
-PREVIA Core
+NewCatalog Core
     |
-PREVIA CMS
+NewCatalog CMS
     |
 Google Sheets
 
@@ -94,9 +94,9 @@ CloudFavoritesStorage
     |
 FavoritesClient
     |
-PREVIA Core
+NewCatalog Core
     |
-PREVIA CMS
+NewCatalog CMS
     |
 Google Sheets
 
@@ -113,11 +113,11 @@ Product data:
 ```
 Google Sheets
     ↓
-PREVIA CMS
+NewCatalog CMS
     ↓
 data.js
     ↓
-PREVIA Vintage App
+NewCatalog Vintage App
 ```
 
 Customer:
@@ -129,9 +129,9 @@ TelegramBridge
     ↓
 CustomerClient
     ↓
-PREVIA Core
+NewCatalog Core
     ↓
-PREVIA CMS
+NewCatalog CMS
     ↓
 Google Sheets
 ```

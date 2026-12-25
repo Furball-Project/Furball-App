@@ -1,6 +1,6 @@
 /*
 =========================================
-PREVIA
+NewCatalog
 
 theme.js
 
@@ -16,7 +16,7 @@ Responsibility:
 
 const Theme = (() => {
 
-    const STORAGE_KEY = "previa-theme";
+    const STORAGE_KEY = "NewCatalog-theme";
 
     function apply(theme) {
 

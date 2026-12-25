@@ -1,18 +1,18 @@
 /*
 =========================================================
-Home
+NewCatalog Home
 Version: 1.0
 Status: Development
 =========================================================
 */
 
 function updateCounters() {
-  document.getElementById("PetBed-count").innerHTML = `
-    <div class="category-title">PetBed</div>
+  document.getElementById("watches-count").innerHTML = `
+    <div class="category-title">WATCHES</div>
     `;
 
-  document.getElementById("PetToys-count").innerHTML = `
-    <div class="category-title">PetToys</div>
+  document.getElementById("jewelry-count").innerHTML = `
+    <div class="category-title">JEWELRY</div>
     `;
 
   document.getElementById("new-count").innerHTML = `
@@ -26,7 +26,7 @@ function showHomeNewProducts() {
 
   const container = document.getElementById("home-new-products");
 
-  const latestProducts = Sorting.apply([...products].slice(-12).reverse());
+  const latestProducts = Sorting.apply(products.filter(p => p.status !== "sold").slice(-12).reverse());
 
   let html = `
         <h2 class="home-section-title">
@@ -55,7 +55,7 @@ function showHomeNewProducts() {
 
     <a
         class="instagram-link"
-        href="https://www.instagram.com/"
+        href="https://www.instagram.com/NewCatalog.vintage?igsh=Y3VocjhkaGkxNmty"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Instagram"
@@ -65,7 +65,7 @@ function showHomeNewProducts() {
 
     <a
         class="instagram-link"
-        href="https://www.threads.com/"
+        href="https://www.threads.com/@NewCatalog.vintage"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Threads"
@@ -105,6 +105,16 @@ function showHomeNewProducts() {
 </div>
 
                        <div class="gold-divider"></div>
+
+           <div class="website-link">
+               <a
+                   href="https://NewCatalog-vintage.shop/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+               >
+                   NewCatalog-vintage.shop ↗
+               </a>
+           </div>
 
            <div class="gold-divider"></div>
 
@@ -184,12 +194,19 @@ function closeAbout() {
   }
 }
 
-function showDelivery() {
+function showDelivery(options = {}) {
   const modal = document.getElementById("delivery-modal");
 
   if (modal) {
     const wasOpen = !modal.classList.contains("hidden");
+
+    modal.classList.toggle(
+      "delivery-modal-over-order",
+      options.aboveOrder === true
+    );
+
     modal.classList.remove("hidden");
+
     if (!wasOpen && typeof window.notifyBackSurfaceChanged === "function") {
       window.notifyBackSurfaceChanged();
     }
@@ -201,7 +218,10 @@ function closeDelivery() {
 
   if (modal) {
     const wasOpen = !modal.classList.contains("hidden");
+
     modal.classList.add("hidden");
+    modal.classList.remove("delivery-modal-over-order");
+
     if (wasOpen && typeof window.notifyBackSurfaceChanged === "function") {
       window.notifyBackSurfaceChanged();
     }

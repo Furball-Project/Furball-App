@@ -1,10 +1,10 @@
-# PREVIA
+# NewCatalog
 
 Copyright © 2026 UriiUS
 
-PREVIA is an independent software platform for managing and publishing vintage collections.
+NewCatalog is an independent software platform for managing and publishing vintage collections.
 
-This repository is part of the PREVIA ecosystem.
+This repository is part of the NewCatalog ecosystem.
 
 ## License
 

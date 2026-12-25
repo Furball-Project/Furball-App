@@ -1,5 +1,5 @@
 /*
-PREVIA
+NewCatalog
 
 immersive.js
 
@@ -115,7 +115,7 @@ function loadTelegramLoginLibrary() {
 
             const existingScript =
                 document.querySelector(
-                    'script[data-previa-telegram-login="true"]'
+                    'script[data-NewCatalog-telegram-login="true"]'
                 );
 
             if (existingScript) {
@@ -144,7 +144,7 @@ function loadTelegramLoginLibrary() {
             script.async = true;
             script.src =
                 "https://telegram.org/js/telegram-login.js";
-            script.dataset.previaTelegramLogin = "true";
+            script.dataset.NewCatalogTelegramLogin = "true";
 
             script.addEventListener(
                 "load",

@@ -1,13 +1,13 @@
 /*
 =========================================
-PREVIA
+NewCatalog
 
 daily-info.js
 
 Daily Info Module
 
 Responsibility:
-- Display the daily PREVIA information.
+- Display the daily NewCatalog information.
 - Select content according to the current date.
 =========================================
 */

@@ -22,6 +22,8 @@ Selected by FavoritesStorageManager
 
 const Favorites = (() => {
 
+    const FAVORITES_STORAGE_KEY = "NewCatalog-favorites";
+
     let favorites = [];
 
     let state = "idle";
@@ -306,6 +308,9 @@ async function toggleFavorite(productId, button, event) {
         String(isFavorite)
     );
 
+    if (typeof TelegramBridge !== "undefined" && typeof TelegramBridge.haptic === "function") {
+        TelegramBridge.haptic(isFavorite ? "light" : "selection");
+    }
 }
 
 function refreshFavoriteUI() {

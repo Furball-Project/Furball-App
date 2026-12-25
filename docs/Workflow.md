@@ -1,10 +1,10 @@
-# PREVIA Workflow
+# NewCatalog Workflow
 
 Краткая шпаргалка по ежедневной работе.
 
 ---
 
-# PREVIA CMS
+# NewCatalog CMS
 
 ## Начало работы
 
@@ -53,7 +53,7 @@ clasp push
 
 ---
 
-# PREVIA Vintage-App
+# NewCatalog Vintage-App
 
 ## Начало работы
 
@@ -101,7 +101,7 @@ git push
 
 # Safe Feature Workflow
 
-Для архитектурных изменений PREVIA Vintage App используется отдельная feature-ветка.
+Для архитектурных изменений NewCatalog Vintage App используется отдельная feature-ветка.
 
 Пример:
 
@@ -211,10 +211,10 @@ chrome://inspect/#devices
 
 # Startup Verification
 
-Для PREVIA startup доступны:
+Для NewCatalog startup доступны:
 
 ```javascript
-window.testPreviaStartup()
+window.testNewCatalogStartup()
 ```
 
 и:

@@ -1,4 +1,4 @@
-# PREVIA Public APIs
+# NewCatalog Public APIs
 
 ## Favorites
 

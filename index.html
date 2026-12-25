@@ -3,22 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NewCatalog</title>
+    <title>NewCatalog — Vintage Watches & Jewellery</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <!-- SEO -->
 
-<!-- SEO -->
-<meta name="description" content="NewCatalog">
+    <meta name="description" content="NewCatalog Vintage — curated vintage watches & jewellery.">
 
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="NewCatalog">
-<meta property="og:title" content="NewCatalog">
-<meta property="og:description" content="NewCatalog">
+    <!-- Open Graph -->
 
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="NewCatalog">
-<meta name="twitter:description" content="NewCatalog">
-    <meta name="twitter:image" content="https://NewCatalog/images/share-banner.jpg">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NewCatalog">
+    <meta property="og:title" content="NewCatalog">
+    <meta property="og:description" content="Vintage Watches & Jewellery">
+    <meta property="og:url" content="https://NewCatalog-vintage.shop">
+    <meta property="og:image" content="https://NewCatalog-vintage.shop/images/share-banner.jpg">
+
+    <!-- Twitter -->
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NewCatalog">
+    <meta name="twitter:description" content="Vintage Watches & Jewellery">
+    <meta name="twitter:image" content="https://NewCatalog-vintage.shop/images/share-banner.jpg">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="christmas/christmas.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,13 +70,13 @@
 
     <img
         src="images/banner.webp"
-        alt="NewCatalog"
+        alt="NewCatalog Vintage"
         class="banner-image"
     >
 </picture>
         <div class="subtitle-row">
 
-    <p class="subtitle">La Patte Couture</p>
+    <p class="subtitle">Vintage Watches & Jewellery</p>
 
     <button
         class="cart-nav-button"
@@ -210,21 +215,21 @@
         class="home-btn"
         onclick="goHome()"
     >
-        ⌘ Home
+        Home
     </button>
 
     <button
         class="home-btn"
         onclick="showImmerse()"
 >
-         Paws Club
+         NewCatalog Club
     </button>
 
     <button
         class="home-btn"
         onclick="showFavorites()"
     >
-        ♡ Favorites
+        Favorites
     </button>
 
 </div>
@@ -235,16 +240,16 @@
         <div class="category-title">NEW</div>
     </div>
 
-    <div class="card" id="PetBed-count" onclick="showPetBed()">
-        <div class="category-title">PetBed</div>
+    <div class="card" id="watches-count" onclick="showWatches()">
+        <div class="category-title">WATCHES</div>
     </div>
 
-    <div class="card" id="PetToys-count" onclick="showPetToys()">
-        <div class="category-title">PetToys</div>
+    <div class="card" id="jewelry-count" onclick="showJewelry()">
+        <div class="category-title">JEWELRY</div>
     </div>
 
-    <div class="card" id="PetBowls-count" onclick="showPetBowls()">
-        <div class="category-title">PetBowls</div>
+    <div class="card" id="bags-count" onclick="showBags()">
+        <div class="category-title">BAGS</div>
     </div>
 
     <div class="card" id="glasses-count" onclick="showGlasses()">
@@ -261,6 +266,10 @@
 
     <div class="card" onclick="showSale()">
         <div class="category-title">SALE</div>
+    </div>
+
+    <div class="card archive-category-card" onclick="showArchive()">
+        <div class="category-title">ARCHIVE</div>
     </div>
 
 </div>
@@ -781,15 +790,15 @@
 <script src="config.js"></script>
 <script src="search.js"></script>
 <script src="navigation.js"></script>
-<script src="gallery.js"></script>
+<script src="gallery.js?v=3"></script>
 <script src="product.js"></script>
-<script src="OrderModal.js"></script>
+<script src="OrderModal.js?v=3"></script>
 <script src="OrderIntegration.js"></script>
 <script src="related.js"></script>
-<script src="card.js"></script>
+<script src="card.js?v=3"></script>
 <script src="icons.js"></script>
 <script src="share.js"></script>
-<script src="toast.js"></script>
+<script src="toast.js?v=3"></script>
 <script src="catalog.js"></script>
 <script src="home.js"></script>
 <script src="FavoritesStorage.js"></script>
@@ -797,11 +806,11 @@
 <script src="CloudFavoritesStorage.js"></script>
 <script src="FavoritesStorageManager.js"></script>
 <script src="favorites-client.js"></script>
-<script src="favorites.js"></script>
+<script src="favorites.js?v=3"></script>
 <script src="identity.js"></script>
 <script src="customer.js"></script>
 <script src="CustomerClient.js"></script>
-<script src="telegram-bridge.js"></script>
+<script src="telegram-bridge.js?v=3"></script>
 <script src="storage-local.js"></script>
 <script src="storage-service.js"></script>
 <script src="favorites-page.js"></script>

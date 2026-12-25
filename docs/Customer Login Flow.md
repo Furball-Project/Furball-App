@@ -48,7 +48,7 @@ Connect with Telegram
 
 Telegram confirms the user's identity.
 
-PREVIA receives a Telegram ID.
+NewCatalog receives a Telegram ID.
 
 Telegram communication is handled by:
 
@@ -92,7 +92,7 @@ Identity stores the current authenticated Customer.
 
 # Automatic Mini App Restoration
 
-When PREVIA starts inside Telegram Mini App, the application automatically attempts to restore an existing Customer.
+When NewCatalog starts inside Telegram Mini App, the application automatically attempts to restore an existing Customer.
 
 The sequence is:
 

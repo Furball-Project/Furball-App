@@ -147,7 +147,7 @@ Do not immediately add:
 - touch event hacks;
 - WebView-specific scrolling workarounds.
 
-The PREVIA startup issue was solved by removing an unnecessary startup dependency.
+The NewCatalog startup issue was solved by removing an unnecessary startup dependency.
 
 ---
 

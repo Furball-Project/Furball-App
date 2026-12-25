@@ -32,7 +32,7 @@ const Share = {
 
     getShareMessage(data) {
 
-    return `Відкрийте для себе вінтажний скарб у PREVIA.
+    return `Відкрийте для себе вінтажний скарб у NewCatalog.
 
 ${data.name}
 

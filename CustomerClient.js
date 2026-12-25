@@ -1,13 +1,13 @@
 /*
 ==================================================
-PREVIA
+NewCatalog
 
 CustomerClient.js
 
 Customer Client
 
 Responsibility:
-- Communicate with PREVIA Core Customer API.
+- Communicate with NewCatalog Core Customer API.
 - Send authenticated Customer requests to Core.
 - Return Customer data to the Frontend.
 - Do not contain business logic.

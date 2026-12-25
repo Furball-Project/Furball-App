@@ -1,6 +1,6 @@
 /*
 =========================================================
-PREVIA Gallery
+NewCatalog Gallery
 Version: 1.4 (Validated index + Safe swipe + Click guard + Preload + Zoom)
 Status: Development
 =========================================================
@@ -294,6 +294,10 @@ function switchLightboxImage(step) {
   preloadAdjacentImages(currentImages, currentImageIndex);
   clearTransitionClasses(image);
   image.classList.add(outClass);
+
+  if (typeof TelegramBridge !== "undefined" && typeof TelegramBridge.haptic === "function") {
+      TelegramBridge.haptic("selection");
+  }
 
   Promise.all([wait(LIGHTBOX_FADE_MS), preloadImage(targetSrc)]).then(() => {
     revealLightboxImage(image, targetSrc, token, inClass);

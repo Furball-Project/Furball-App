@@ -220,7 +220,7 @@ function initializeApplication() {
     initializeTelegramBackButton();
 
     console.log(
-        "PREVIA UI_READY."
+        "NewCatalog UI_READY."
     );
 
     void initializePersonalization();
@@ -231,14 +231,14 @@ initializeApplication();
 
 /*
 ==================================================
-PREVIA Startup Diagnostics
+NewCatalog Startup Diagnostics
 
 Read-only console helpers for local verification.
 They do not mutate Identity, Favorites, or storage.
 ==================================================
 */
 
-window.testPreviaStartup = function() {
+window.testNewCatalogStartup = function() {
 
     const result = {
 

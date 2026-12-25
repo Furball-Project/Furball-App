@@ -1,4 +1,4 @@
-# PREVIA Storage Provider
+# NewCatalog Storage Provider
 
 ## Purpose
 
@@ -31,7 +31,7 @@ A Storage Provider never decides:
 
 # Current Implementation
 
-PREVIA Favorites currently supports two storage providers.
+NewCatalog Favorites currently supports two storage providers.
 
 ---
 
@@ -54,7 +54,7 @@ Browser localStorage
 Storage key:
 
 ```
-previa-favorites
+NewCatalog-favorites
 ```
 
 Local Favorites allow the public storefront to provide Favorites functionality without requiring Customer authentication.
@@ -76,9 +76,9 @@ CloudFavoritesStorage
     ↓
 FavoritesClient
     ↓
-PREVIA Core
+NewCatalog Core
     ↓
-PREVIA CMS
+NewCatalog CMS
     ↓
 Google Sheets
 ```
@@ -186,9 +186,9 @@ CloudFavoritesStorage
     ↓
 FavoritesClient
     ↓
-PREVIA Core
+NewCatalog Core
     ↓
-PREVIA CMS
+NewCatalog CMS
     ↓
 Google Sheets
 ```

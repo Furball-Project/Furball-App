@@ -15,6 +15,43 @@ let telegramBackButton = null;
 let telegramBackButtonInitialized = false;
 let telegramBackButtonVisible = null;
 
+// Preserve native browser behavior for modified clicks and new-tab actions.
+document.addEventListener("click", event => {
+    if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+    ) {
+        return;
+    }
+
+    const target = event.target;
+    const link = target && typeof target.closest === "function"
+        ? target.closest("a[data-product-link]")
+        : null;
+
+    if (!link) return;
+    if (link.target && link.target.toLowerCase() !== "_self") return;
+    if (link.hasAttribute("download")) return;
+
+    const url = new URL(link.href, window.location.href);
+    if (
+        url.origin !== window.location.origin ||
+        url.pathname !== window.location.pathname
+    ) {
+        return;
+    }
+
+    const productId = url.searchParams.get("product");
+    if (!productId || typeof showProduct !== "function") return;
+
+    event.preventDefault();
+    showProduct(productId, link.dataset.productSource || "category");
+});
+
 function setNavigationSource(source) {
     navigationSource = source;
 }
@@ -165,13 +202,14 @@ function renderScreenSnapshot(screen) {
 
     if (screen.type === "category") {
         const categoryRenderers = {
-            PetToys: showPetToys,
-            PetBed: showPetBed,
-            PetBowls: showPetBowls,
+            jewelry: showJewelry,
+            watches: showWatches,
+            bags: showBags,
             glasses: showGlasses,
             apparel: showApparel,
             decor: showDecor,
             sale: showSale,
+            archive: showArchive,
             new: showNewProducts
         };
         const renderer = categoryRenderers[screen.params.category];
@@ -260,6 +298,16 @@ function syncTelegramBackButtonVisibility() {
 }
 
 function hasActiveBackSurface() {
+    const deliveryModal = document.getElementById("delivery-modal");
+
+    if (
+        deliveryModal &&
+        !deliveryModal.classList.contains("hidden") &&
+        deliveryModal.classList.contains("delivery-modal-over-order")
+    ) {
+        return true;
+    }
+
     if (typeof OrderModal !== "undefined" && OrderModal.isOpen()) return true;
     if (typeof Cart !== "undefined" && Cart.isOpen()) return true;
     if (typeof Sorting !== "undefined" && Sorting.isOpen()) return true;
@@ -313,6 +361,17 @@ function initializeTelegramBackButton() {
 }
 
 function handleBackButton() {
+    const deliveryModal = document.getElementById("delivery-modal");
+
+    if (
+        deliveryModal &&
+        !deliveryModal.classList.contains("hidden") &&
+        deliveryModal.classList.contains("delivery-modal-over-order")
+    ) {
+        closeDelivery();
+        return true;
+    }
+
     if (
         typeof OrderModal !== "undefined" &&
         OrderModal.handleBack()

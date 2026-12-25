@@ -22,7 +22,7 @@
 - Added loading behavior for the Favorites page while Favorites is not ready.
 - Aligned manual Telegram Customer Platform login with the same personalization lifecycle.
 - Added startup diagnostics:
-  - `window.testPreviaStartup()`
+  - `window.testNewCatalogStartup()`
   - `window.testFavoritesReadiness()`
 - Added product Favorite data attributes for targeted UI refresh.
 - Verified the new lifecycle on a real Android Telegram WebView.
