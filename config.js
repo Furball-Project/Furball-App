@@ -12,18 +12,33 @@ const Config = {
 
     currency: "€",
 
-    telegramUsername: "",
+    telegramUsername: "Ad_astra_per_astera",
 
-    // API services will be connected later.
-    coreOrderApiUrl: "",
-    coreCustomerApiUrl: "",
-    coreFavoritesApiUrl: "",
+    /*
+    Public Core endpoint configuration.
+    Never place a secret or signing key in the frontend.
+    */
+    coreOrderApiUrl: "https://NewCatalog-core.onrender.com/api/orders",
+    coreCustomerApiUrl: "https://NewCatalog-core.onrender.com/api/customer",
+    coreFavoritesApiUrl: "https://NewCatalog-core.onrender.com/api/favorites",
 
-    // Telegram Login will be configured later.
-    telegramOidcClientId: "",
-    telegramOidcRedirectUri: "",
+    /*
+    Telegram Login OIDC configuration for the standalone Web app.
+    The Client ID is public and is safe to expose in frontend code.
+    Never place the Telegram Client Secret or bot token here.
+    */
+    telegramOidcClientId: "8970735353",
 
-    telegramOidcNonceStorageKey: "newcatalog-telegram-oidc-nonce"
+    /*
+    Canonical production URI used by NewCatalog for the Telegram Login
+    popup/OIDC integration. It must be registered in @BotFather.
+    */
+    telegramOidcRedirectUri: "https://NewCatalog-vintage.shop/",
+
+    /*
+    Short-lived browser state for the Telegram Login nonce.
+    */
+    telegramOidcNonceStorageKey: "NewCatalog-telegram-oidc-nonce"
 
 };
 
@@ -31,7 +46,7 @@ const Config = {
    Related Products
 ========================================= */
 
-const RELATED_PRODUCTS_COUNT = 9;
+const RELATED_PRODUCTS_COUNT = 20;
 
 /* =========================================
    Core Order Integration Modules

@@ -134,11 +134,7 @@ body.light-theme .subtitle{
 
     border-radius:26px;
 
-    background:linear-gradient(
-    145deg,
-    #4D0C16,
-    #630000
-);
+    background: #41020C;
 
     border:1px solid #F5EFE2;
 
@@ -176,6 +172,15 @@ body.light-theme .subtitle{
 
     pointer-events:none;
 
+}
+
+/* Безопасное центрирование категорий: по центру, когда помещаются, и от левого края при переполнении */
+.categories .card:first-child {
+    margin-left: auto;
+}
+
+.categories .card:last-child {
+    margin-right: auto;
 }
 
 @media (max-width: 480px) {
@@ -647,7 +652,7 @@ button:hover{
     padding:0;
     border:1px solid rgba(220,190,130,.72);
     border-radius:50%;
-    background:#54252a;
+    background:#41020C;
     color:#f4ead6;
     box-shadow:0 3px 10px rgba(0,0,0,.18);
     cursor:pointer;
@@ -1327,7 +1332,7 @@ img{
 
     border-radius:10px;
 
-    background:#630000;
+    background:#41020C;
 
     color:#F5EFE2;
 
@@ -1982,10 +1987,29 @@ body.light-theme .links-pages a {
 
 }
 
-.related-products-row::-webkit-scrollbar{
+@media (hover: hover) and (pointer: fine) {
+    .related-products-row::-webkit-scrollbar {
+        height: 6px;
+    }
 
-    display:none;
+    .related-products-row::-webkit-scrollbar-track {
+        background: transparent;
+    }
 
+    .related-products-row::-webkit-scrollbar-thumb {
+        background: rgba(99, 0, 0, .45);
+        border-radius: 20px;
+    }
+
+    .related-products-row::-webkit-scrollbar-thumb:hover {
+        background: rgba(99, 0, 0, .7);
+    }
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .related-products-row::-webkit-scrollbar {
+        display: none;
+    }
 }
 
 .related-card{
@@ -2097,13 +2121,9 @@ body.light-theme .links-pages a {
 
 .product-action-button.secondary{
 
-    background:linear-gradient(
-        180deg,
-        #423d3d,
-        #682e2e
-    );
+    background:#41020C;
 
-    color:#f5d9a5;
+    color:#F5EFE2;
 
 }
 
@@ -2125,13 +2145,9 @@ body.light-theme .links-pages a {
 
     border-radius:16px;
 
-    background:linear-gradient(
-        180deg,
-        #3f3939,
-        #572020
-    );
+    background:#41020C;
 
-    color:#e6c98b;
+    color:#F5EFE2;
 
     font-family:'Cormorant Garamond', serif;
 
@@ -2158,11 +2174,7 @@ body.light-theme .links-pages a {
 
 .telegram-button:hover{
 
-    background:linear-gradient(
-        180deg,
-        #783131,
-        #612424
-    );
+    background:#41020C;
 
     border-color:#e6c98b;
 
@@ -2509,13 +2521,13 @@ body.light-theme .links-pages a {
 
     padding:0;
 
-    border:1px solid #c9a25b;
+    border:1px solid #F5EFE2;
 
     border-radius:50%;
 
     background:#181717;
 
-    color:#e6c98b;
+    color:#F5EFE2;
 
     font-size:18px;
 
@@ -2575,7 +2587,7 @@ body.light-theme .theme-toggle{
 
     background:#f3efe7;
 
-    color:#630000;
+    color:#41020C;
 
 }
 
@@ -2647,11 +2659,7 @@ body.light-theme .product-card p{
 
 body.light-theme .categories .card{
 
-    background:linear-gradient(
-        145deg,
-        #4D0C16,
-        #630000
-    );
+    background: #41020C;
 
 }
 
@@ -2681,7 +2689,7 @@ body.light-theme .footer{
 
     font-family:'Cormorant Garamond', serif;
 
-    font-size:16px;
+    font-size:18px;
 
     line-height:1.25;
 
@@ -2701,7 +2709,7 @@ body.light-theme .footer{
 
     min-width:52px;
 
-    color:#770849;
+    color:#41020C;
 
     line-height:1;
 
@@ -2719,7 +2727,7 @@ body.light-theme .footer{
 
     margin-top:4px;
 
-    font-size:13px;
+    font-size:16px;
 
     font-weight:500;
 
@@ -2739,7 +2747,7 @@ body:not(.light-theme) .daily-date{
 
     min-width:0;
 
-    color:#770849;
+    color:#2B2320;
 
     text-align:center;
 
@@ -2782,7 +2790,7 @@ body:not(.light-theme) .daily-text::before{
 body:not(.light-theme) .daily-date,
 body:not(.light-theme) .daily-text{
 
-    color:#c7aa6a;
+    color:#F5EFE2;
 
 }
 
@@ -3421,10 +3429,10 @@ body.order-modal-open {
     height: 42px;
     margin-right: 10px;
     padding: 0;
-    border: 1px solid #b89c52;
+    border: 1px solid #F5EFE2;
     border-radius: 9px;
     background: #242321;
-    color: #B6B845;
+    color: #F5EFE2;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -3460,6 +3468,31 @@ body.order-modal-open {
     font-weight: 700;
     line-height: 1;
     box-sizing: border-box;
+}
+
+/* Увеличенная корзина для ноутбуков и ПК */
+@media (min-width: 1024px) {
+    .cart-nav-button {
+        flex: 0 0 54px;
+        width: 54px;
+        min-width: 54px;
+        max-width: 54px;
+        height: 54px;
+        border-radius: 12px;
+    }
+
+    #cart-icon svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    .cart-count {
+        top: -7px;
+        right: -7px;
+        min-width: 22px;
+        height: 22px;
+        font-size: 12px;
+    }
 }
 
 .cart-total-row {
@@ -4198,4 +4231,26 @@ body.light-theme .archive-subtitle {
     .archive-view .card:hover img {
         filter: saturate(1);
     }
+}
+
+.card-price-uah {
+    margin: -8px 0 8px;
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+    letter-spacing: 0.2px;
+}
+
+/* Результаты поиска: тёмная тема */
+body:not(.light-theme) #search-message,
+body:not(.light-theme) .search-product-name,
+body:not(.light-theme) #search-results > p {
+    color: #F5EFE2;
+}
+
+/* Результаты поиска: светлая тема */
+body.light-theme #search-message,
+body.light-theme .search-product-name,
+body.light-theme #search-results > p {
+    color: #2B2320;
 }

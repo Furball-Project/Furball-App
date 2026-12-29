@@ -1,5 +1,5 @@
 /* =========================================================
-Product
+   NewCatalog Product
 Version: 1.0
 Status: Development
 ========================================================= */
@@ -12,7 +12,7 @@ const TIMELINE_START = 1970;
 
 const TIMELINE_END = 2020;
 
-const TELEGRAM_MANAGER_URL = "https://t.me/";
+const TELEGRAM_MANAGER_URL = "https://t.me/NewCatalog_Get_info";
 
 /* =========================================
    Timeline Helpers
@@ -148,6 +148,18 @@ function formatPriceUAH(product) {
     за курсом ${exchangeRate.source}`;
 }
 
+function formatPriceUAHShort(product) {
+    if (product.currency !== "EUR") {
+        return "";
+    }
+
+    const price = Math.round(
+        product.price * exchangeRate.eurToUah
+    );
+
+    return `≈ ₴ ${price.toLocaleString("uk-UA")}`;
+}
+
 function getStatus(status) {
 
     switch(status) {
@@ -181,10 +193,11 @@ function getStatus(status) {
 
 function reserveProduct(productName) {
 
-    alert(
-        "Telegram-контакт NewCatalog пока не настроен. " +
-        "Возможность резервирования будет доступна позже."
-    );
+    const telegramUsername = Config.telegramUsername;
+
+    const appUrl = `tg://resolve?domain=${telegramUsername}`;
+
+    const webUrl = `https://t.me/${telegramUsername}`;
 
     window.location.href = appUrl;
 
@@ -379,6 +392,23 @@ function showProduct(productId, source = null, navigationOptions = {}) {
         askButton.addEventListener("click", () => {
             window.open(TELEGRAM_MANAGER_URL, "_blank", "noopener,noreferrer");
         });
+    }
+
+    const relatedRow = content.querySelector(".related-products-row");
+    if (relatedRow) {
+        relatedRow.addEventListener(
+            "wheel",
+            (event) => {
+                if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+                    event.preventDefault();
+                    relatedRow.scrollBy({
+                        left: event.deltaY * 4,
+                        behavior: "auto",
+                    });
+                }
+            },
+            { passive: false },
+        );
     }
 
     if (!navigationOptions.restore) {
