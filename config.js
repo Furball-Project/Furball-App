@@ -43,6 +43,60 @@ const Config = {
 };
 
 /* =========================================
+   Categories Dictionary
+   Единственное место, где задаются:
+   - id: id карточки в index.html
+   - label: текст под кругом и заголовок раздела
+   - monogram: буква внутри круга
+   - dataCategory: точное название категории в data.js / Google Sheets
+========================================= */
+
+const CATEGORIES_CONFIG = {
+    new: {
+        id: "new-count",
+        label: "NEW",
+        monogram: "N",
+        dataCategory: null
+    },
+    petbed: {
+        id: "petbed-count",
+        label: "PET BED",
+        monogram: "B",
+        dataCategory: "PetBed"
+    },
+    pettoys: {
+        id: "pettoys-count",
+        label: "PET TOYS",
+        monogram: "T",
+        dataCategory: "PetToys"
+    },
+    petbowls: {
+        id: "petbowls-count",
+        label: "PET BOWLS",
+        monogram: "W",
+        dataCategory: "PetBowls"
+    },
+    glasses: {
+        id: "glasses-count",
+        label: "GLASSES",
+        monogram: "G",
+        dataCategory: "Окуляри"
+    },
+    apparel: {
+        id: "apparel-count",
+        label: "APPAREL",
+        monogram: "A",
+        dataCategory: "Одяг"
+    },
+    decor: {
+        id: "decor-count",
+        label: "DECOR",
+        monogram: "D",
+        dataCategory: "Декор"
+    }
+};
+
+/* =========================================
    Related Products
 ========================================= */
 

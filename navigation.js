@@ -202,9 +202,9 @@ function renderScreenSnapshot(screen) {
 
     if (screen.type === "category") {
         const categoryRenderers = {
-            jewelry: showJewelry,
-            watches: showWatches,
-            bags: showBags,
+            pettoys: showPetToys,
+            petbed: showPetBed,
+            petbowls: showPetBowls,
             glasses: showGlasses,
             apparel: showApparel,
             decor: showDecor,

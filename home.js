@@ -7,18 +7,22 @@ Status: Development
 */
 
 function updateCounters() {
-  document.getElementById("watches-count").innerHTML = `
-    <div class="category-title">WATCHES</div>
-    `;
+  if (typeof CATEGORIES_CONFIG === "undefined") return;
 
-  document.getElementById("jewelry-count").innerHTML = `
-    <div class="category-title">JEWELRY</div>
-    `;
+  Object.values(CATEGORIES_CONFIG).forEach((cat) => {
+    const card = document.getElementById(cat.id);
+    if (!card) return;
 
-  document.getElementById("new-count").innerHTML = `
+    const titleEl = card.querySelector(".category-title");
+    if (titleEl) {
+      titleEl.textContent = cat.label;
+    }
 
-    <div class="category-title">NEW</div>
-`;
+    const monogramEl = card.querySelector(".category-monogram");
+    if (monogramEl && cat.monogram) {
+      monogramEl.textContent = cat.monogram;
+    }
+  });
 }
 
 function showHomeNewProducts() {
@@ -128,11 +132,21 @@ function showHomeNewProducts() {
   container.innerHTML = html;
 }
 
+function updateCategoriesScrollFade() {
+  const categories = document.getElementById("categories");
+  if (!categories) return;
+
+  const maxScroll = categories.scrollWidth - categories.clientWidth;
+  categories.classList.toggle("fade-left", categories.scrollLeft > 4);
+  categories.classList.toggle("fade-right", maxScroll > 4 && categories.scrollLeft < maxScroll - 4);
+}
+
 function initializeCategoriesWheelScroll() {
   const categories = document.getElementById("categories");
   if (!categories || categories.dataset.scrollBound) return;
 
   categories.dataset.scrollBound = "true";
+
   categories.addEventListener(
     "wheel",
     (event) => {
@@ -149,6 +163,12 @@ function initializeCategoriesWheelScroll() {
     },
     { passive: false },
   );
+
+  categories.addEventListener("scroll", updateCategoriesScrollFade, { passive: true });
+  window.addEventListener("resize", updateCategoriesScrollFade);
+
+  // Первичный расчёт после отрисовки
+  requestAnimationFrame(updateCategoriesScrollFade);
 }
 
 function goHome(options = {}) {
