@@ -14,9 +14,9 @@ const Sorting = (() => {
     "PetBed",
     "PetToys",
     "PetBowls",
-    "glasses",
-    "apparel",
-    "decor",
+    "petgroom",
+    "petacc",
+    "pethome",
     "new"
   ]);
 

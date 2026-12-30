@@ -56,44 +56,65 @@ const CATEGORIES_CONFIG = {
         id: "new-count",
         label: "NEW",
         monogram: "N",
+        icon: "getCategoryNew",
         dataCategory: null
     },
     petbed: {
         id: "petbed-count",
         label: "PET BED",
         monogram: "B",
+        icon: "getCategoryPetBed",
         dataCategory: "PetBed"
     },
     pettoys: {
         id: "pettoys-count",
         label: "PET TOYS",
         monogram: "T",
+        icon: "getCategoryPetToys",
         dataCategory: "PetToys"
     },
     petbowls: {
         id: "petbowls-count",
         label: "PET BOWLS",
         monogram: "W",
+        icon: "getCategoryPetBowls",
         dataCategory: "PetBowls"
     },
-    glasses: {
-        id: "glasses-count",
-        label: "GLASSES",
+    petgroom: {
+        id: "petgroom-count",
+        label: "PET GROOM",
         monogram: "G",
-        dataCategory: "Окуляри"
+        icon: "getCategoryPetGroom",
+        dataCategory: "PetGroom"
     },
-    apparel: {
-        id: "apparel-count",
-        label: "APPAREL",
+    petacc: {
+        id: "petacc-count",
+        label: "PET ACC",
         monogram: "A",
-        dataCategory: "Одяг"
+        icon: "getCategoryPetAcc",
+        dataCategory: "PetAcc"
     },
-    decor: {
-        id: "decor-count",
-        label: "DECOR",
-        monogram: "D",
-        dataCategory: "Декор"
-    }
+    pethome: {
+        id: "pethome-count",
+        label: "PET HOME",
+        monogram: "H",
+        icon: "getCategoryPetHome",
+        dataCategory: "PetHome"
+    },
+    sale: {
+        id: "sale-count",
+        label: "SALE",
+        monogram: "S",
+        icon: "getCategorySale",
+        dataCategory: null
+    },
+    archive: {
+        id: "archive-count",
+        label: "ARCHIVE",
+        monogram: "R",
+        icon: "getCategoryArchive",
+        dataCategory: null
+    },
 };
 
 /* =========================================

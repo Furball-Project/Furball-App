@@ -18,6 +18,12 @@ function updateCounters() {
       titleEl.textContent = cat.label;
     }
 
+    const circleEl = card.querySelector(".category-circle");
+    if (circleEl && cat.icon && typeof Icons !== "undefined" && typeof Icons[cat.icon] === "function") {
+      circleEl.innerHTML = Icons[cat.icon]();
+      return;
+    }
+
     const monogramEl = card.querySelector(".category-monogram");
     if (monogramEl && cat.monogram) {
       monogramEl.textContent = cat.monogram;

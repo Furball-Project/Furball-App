@@ -3454,7 +3454,15 @@ body.order-modal-open {
     top: 50%;
     transform: translateY(-50%);
 }
-
+@media (max-width: 600px) {
+    .subtitle-row .subtitle {
+        font-size: 13px;
+        letter-spacing: 0.6px;
+        line-height: 1.3;
+        padding: 0 66px; /* резервируем место справа под корзину и держим текст по центру */
+        box-sizing: border-box;
+    }
+}
 .cart-nav-button {
     position: relative;
     flex: 0 0 42px;

@@ -205,9 +205,9 @@ function renderScreenSnapshot(screen) {
             pettoys: showPetToys,
             petbed: showPetBed,
             petbowls: showPetBowls,
-            glasses: showGlasses,
-            apparel: showApparel,
-            decor: showDecor,
+            petgroom: showPetGroom,
+            petacc: showPetAcc,
+            pethome: showPetHome,
             sale: showSale,
             archive: showArchive,
             new: showNewProducts
