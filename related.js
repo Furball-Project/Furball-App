@@ -1,6 +1,6 @@
 /*
 =========================================================
-NewCatalog Related Products
+Furball Related Products
 Version: 1.0
 Status: Development
 =========================================================

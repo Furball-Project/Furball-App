@@ -1,5 +1,5 @@
 /*
-NewCatalog
+Furball
 
 favorites-client.js
 

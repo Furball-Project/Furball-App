@@ -1,6 +1,6 @@
 /**
  * ============================================================
- * NewCatalog
+ * Furball
  * OrderModal.js
  *
  * Responsibility:
@@ -267,7 +267,7 @@ const OrderModal = (() => {
                                href="#"
                                class="order-terms-link"
                            >
-                               умовами покупки, оплати й доставки NewCatalog
+                               умовами покупки, оплати й доставки Furball
                            </a>
 
                         </div>
@@ -1175,7 +1175,7 @@ function findProductBySku(productCode) {
      };
 
         console.log(
-            "NewCatalog Order Builder:",
+            "Furball Order Builder:",
             orderDraft
         );
 

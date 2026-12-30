@@ -1732,7 +1732,7 @@ img{
 }
 
 /* =========================================
-   NewCatalog Search 2.0
+   Furball Search 2.0
 ========================================= */
 
 body.search-mode .container {
@@ -1838,7 +1838,7 @@ body.search-mode #search-screen {
 }
 
 /* =========================================
-   NewCatalog Links Hub
+   Furball Links Hub
 ========================================= */
 
 .links-hub{
@@ -1989,7 +1989,7 @@ body.light-theme .links-pages a {
 }
 
 /* =========================================
-   NewCatalog Related Products
+   Furball Related Products
 ========================================= */
 
 .related-products{
@@ -2515,7 +2515,7 @@ body.light-theme .links-pages a {
 }
 
 /* =========================================
-   NewCatalog Theme Switcher
+   Furball Theme Switcher
 ========================================= */
 
 .theme-bar{
@@ -2593,7 +2593,7 @@ body.light-theme .links-pages a {
 }
 
 /* =========================================
-   NewCatalog Light Theme
+   Furball Light Theme
 ========================================= */
 
 body.light-theme{
@@ -2705,7 +2705,7 @@ body.light-theme .footer{
 }
 
 /* =========================================
-   NewCatalog Daily Info
+   Furball Daily Info
 ========================================= */
 
 .daily-info{
@@ -2830,7 +2830,7 @@ body:not(.light-theme) .daily-text{
 }
 
 /* ============================================================
-   NewCatalog ORDER MODAL
+   Furball ORDER MODAL
    ============================================================ */
 
 .order-modal {
@@ -3111,7 +3111,7 @@ body.order-modal-open {
 }
 
 /* ============================================================
-   NewCatalog ORDER BUILDER
+   Furball ORDER BUILDER
    ============================================================ */
 
  .order-step-title {
@@ -3367,7 +3367,7 @@ body.order-modal-open {
 }
 
 /* ============================================================
-   NewCatalog ORDER BUILDER — STEPS
+   Furball ORDER BUILDER — STEPS
    ============================================================ */
 
 .order-step {
@@ -3557,7 +3557,7 @@ body.order-modal-open {
 }
 
 /* =========================================
-   NewCatalog Order Modal — unified cart style
+   Furball Order Modal — unified cart style
 ========================================= */
 
 .order-modal {
@@ -4026,7 +4026,7 @@ body.light-theme .website-link a,
 
 
 /* =========================================
-   NewCatalog — Product Grid Card Alignment
+   Furball — Product Grid Card Alignment
    Scope: main product cards only
 ========================================= */
 
@@ -4112,7 +4112,7 @@ body.light-theme .website-link a,
 }
 
 /* =========================================
-   NewCatalog — Compact Mobile Product Cards
+   Furball — Compact Mobile Product Cards
 ========================================= */
 
 @media (max-width: 767px) {
@@ -4154,7 +4154,7 @@ body.light-theme .website-link a,
 }
 
 /* =========================================
-   NewCatalog Subtle Gold Shimmer (Banner & Primary CTA)
+   Furball Subtle Gold Shimmer (Banner & Primary CTA)
 ========================================= */
 
 .banner-picture::after {
@@ -4240,7 +4240,7 @@ body.light-theme .banner-picture::after {
 }
 
 /* =========================================
-   NewCatalog Archive
+   Furball Archive
 ========================================= */
 
 .archive-subtitle {

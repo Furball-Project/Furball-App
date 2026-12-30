@@ -1,5 +1,5 @@
 /*
-NewCatalog
+Furball
 
 immersive.js
 
@@ -115,7 +115,7 @@ function loadTelegramLoginLibrary() {
 
             const existingScript =
                 document.querySelector(
-                    'script[data-NewCatalog-telegram-login="true"]'
+                    'script[data-Furball-telegram-login="true"]'
                 );
 
             if (existingScript) {

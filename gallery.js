@@ -1,6 +1,6 @@
 /*
 =========================================================
-NewCatalog Gallery
+Furball Gallery
 Version: 1.4 (Validated index + Safe swipe + Click guard + Preload + Zoom)
 Status: Development
 =========================================================

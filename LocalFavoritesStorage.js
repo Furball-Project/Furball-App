@@ -1,5 +1,5 @@
 /*
-NewCatalog
+Furball
 
 LocalFavoritesStorage.js
 
@@ -16,7 +16,7 @@ This is the guest Favorites storage implementation.
 
 const LocalFavoritesStorage = (() => {
 
-    const STORAGE_KEY = "NewCatalog-favorites";
+    const STORAGE_KEY = "Furball-favorites";
 
     function getAll() {
 

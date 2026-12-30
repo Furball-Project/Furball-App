@@ -1,13 +1,13 @@
 /*
 ==================================================
-NewCatalog
+Furball
 
 customer.js
 
 Customer Module
 
 Responsibility:
-- Represent a NewCatalog customer.
+- Represent a Furball customer.
 - Create customer objects.
 - Validate customer objects.
 ==================================================

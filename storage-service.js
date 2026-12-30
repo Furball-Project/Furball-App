@@ -1,6 +1,6 @@
 /*
 ==================================================
-NewCatalog
+Furball
 
 storage-service.js
 

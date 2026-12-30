@@ -176,10 +176,10 @@ Does NOT:
                 OrderClient.resetCheckoutAttempt();
             }
 
-            console.log("NewCatalog Order created:", result);
+            console.log("Furball Order created:", result);
 
         } catch (error) {
-            console.error("NewCatalog Order submission failed:", error);
+            console.error("Furball Order submission failed:", error);
 
             const message =
                 error?.code === "IDEMPOTENCY_CONFLICT"
@@ -187,7 +187,7 @@ Does NOT:
                     : error?.code === "PRODUCT_NOT_AVAILABLE"
                         ? "Одна або декілька позицій вже заброньовані або продані. Оновіть каталог та спробуйте ще раз."
                         : error?.code === "AUTHENTICATION_ERROR"
-                            ? "Не вдалося підтвердити Telegram. Відкрийте NewCatalog через Telegram та спробуйте ще раз."
+                            ? "Не вдалося підтвердити Telegram. Відкрийте Furball через Telegram та спробуйте ще раз."
                             : "Не вдалося оформити замовлення. Спробуйте ще раз трохи пізніше.";
 
             setError(modal, message);

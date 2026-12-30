@@ -1,6 +1,6 @@
 /*
 ==================================================
-NewCatalog
+Furball
 
 favorites.js
 
@@ -22,7 +22,7 @@ Selected by FavoritesStorageManager
 
 const Favorites = (() => {
 
-    const FAVORITES_STORAGE_KEY = "NewCatalog-favorites";
+    const FAVORITES_STORAGE_KEY = "Furball-favorites";
 
     let favorites = [];
 

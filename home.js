@@ -1,6 +1,6 @@
 /*
 =========================================================
-NewCatalog Home
+Furball Home
 Version: 1.0
 Status: Development
 =========================================================
@@ -59,7 +59,7 @@ function showHomeNewProducts() {
 
     <a
         class="instagram-link"
-        href="https://www.instagram.com/NewCatalog.vintage?igsh=Y3VocjhkaGkxNmty"
+        href="https://www.instagram.com/Furball.vintage?igsh=Y3VocjhkaGkxNmty"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Instagram"
@@ -69,7 +69,7 @@ function showHomeNewProducts() {
 
     <a
         class="instagram-link"
-        href="https://www.threads.com/@NewCatalog.vintage"
+        href="https://www.threads.com/@Furball.vintage"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Threads"
@@ -112,11 +112,11 @@ function showHomeNewProducts() {
 
            <div class="website-link">
                <a
-                   href="https://NewCatalog-vintage.shop/"
+                   href="https://Furball-vintage.shop/"
                    target="_blank"
                    rel="noopener noreferrer"
                >
-                   NewCatalog-vintage.shop ↗
+                   Furball-vintage.shop ↗
                </a>
            </div>
 

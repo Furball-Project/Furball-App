@@ -1,5 +1,5 @@
 /* =========================================
-   NewCatalog Catalog Sorting — Stage 1A
+   Furball Catalog Sorting — Stage 1A
 ========================================= */
 
 const Sorting = (() => {

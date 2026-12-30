@@ -1,6 +1,6 @@
 /*
 ==================================================
-NewCatalog
+Furball
 
 telegram-bridge.js
 
@@ -9,7 +9,7 @@ Telegram Bridge
 Responsibility:
 
 - Communicate with Telegram authentication surfaces.
-- Convert verified Telegram data into NewCatalog Identity.
+- Convert verified Telegram data into Furball Identity.
 - Never contain business logic.
 ==================================================
 */
@@ -17,10 +17,10 @@ Responsibility:
 const TelegramBridge = (() => {
 
     const WEB_OIDC_STORAGE_KEY =
-        "NewCatalog-telegram-oidc";
+        "Furball-telegram-oidc";
 
     const WEB_SESSION_STORAGE_KEY =
-        "NewCatalog-telegram-session";
+        "Furball-telegram-session";
 
     let authentication = null;
 

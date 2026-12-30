@@ -1,10 +1,10 @@
 /* =========================================
-   NewCatalog Configuration
+   Furball Configuration
 ========================================= */
 
 const Config = {
 
-    siteName: "NewCatalog",
+    siteName: "Furball",
 
     siteUrl:
         window.location.origin +
@@ -18,9 +18,9 @@ const Config = {
     Public Core endpoint configuration.
     Never place a secret or signing key in the frontend.
     */
-    coreOrderApiUrl: "https://NewCatalog-core.onrender.com/api/orders",
-    coreCustomerApiUrl: "https://NewCatalog-core.onrender.com/api/customer",
-    coreFavoritesApiUrl: "https://NewCatalog-core.onrender.com/api/favorites",
+    coreOrderApiUrl: "https://Furball-core.onrender.com/api/orders",
+    coreCustomerApiUrl: "https://Furball-core.onrender.com/api/customer",
+    coreFavoritesApiUrl: "https://Furball-core.onrender.com/api/favorites",
 
     /*
     Telegram Login OIDC configuration for the standalone Web app.
@@ -30,15 +30,15 @@ const Config = {
     telegramOidcClientId: "8970735353",
 
     /*
-    Canonical production URI used by NewCatalog for the Telegram Login
+    Canonical production URI used by Furball for the Telegram Login
     popup/OIDC integration. It must be registered in @BotFather.
     */
-    telegramOidcRedirectUri: "https://NewCatalog-vintage.shop/",
+    telegramOidcRedirectUri: "https://Furball-vintage.shop/",
 
     /*
     Short-lived browser state for the Telegram Login nonce.
     */
-    telegramOidcNonceStorageKey: "NewCatalog-telegram-oidc-nonce"
+    telegramOidcNonceStorageKey: "Furball-telegram-oidc-nonce"
 
 };
 

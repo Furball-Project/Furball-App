@@ -32,7 +32,7 @@ const Share = {
 
     getShareMessage(data) {
 
-    return `Відкрийте для себе вінтажний скарб у NewCatalog.
+    return `Відкрийте для себе вінтажний скарб у Furball.
 
 ${data.name}
 

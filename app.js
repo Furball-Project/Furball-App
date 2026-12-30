@@ -220,7 +220,7 @@ function initializeApplication() {
     initializeTelegramBackButton();
 
     console.log(
-        "NewCatalog UI_READY."
+        "Furball UI_READY."
     );
 
     void initializePersonalization();
@@ -231,7 +231,7 @@ initializeApplication();
 
 /*
 ==================================================
-NewCatalog Startup Diagnostics
+Furball Startup Diagnostics
 
 Read-only console helpers for local verification.
 They do not mutate Identity, Favorites, or storage.

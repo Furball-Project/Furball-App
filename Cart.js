@@ -1,5 +1,5 @@
 /* =========================================
-   NewCatalog Cart
+   Furball Cart
    Stage 1: local cart only
    No Order/Core/CMS integration yet.
 ========================================= */
@@ -16,7 +16,7 @@ const Cart = (() => {
             const parsed = JSON.parse(raw || "[]");
             return Array.isArray(parsed) ? [...new Set(parsed)] : [];
         } catch (error) {
-            console.warn("NewCatalog Cart: failed to load cart", error);
+            console.warn("Furball Cart: failed to load cart", error);
             return [];
         }
     }
@@ -265,10 +265,10 @@ const Cart = (() => {
 }
 
     function injectStyles() {
-        if (document.getElementById("NewCatalog-cart-styles")) return;
+        if (document.getElementById("Furball-cart-styles")) return;
 
         const style = document.createElement("style");
-        style.id = "NewCatalog-cart-styles";
+        style.id = "Furball-cart-styles";
         style.textContent = `
             body.cart-open { overflow: hidden; }
 

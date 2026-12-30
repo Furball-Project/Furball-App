@@ -1,5 +1,5 @@
 /*
-NewCatalog
+Furball
 
 FavoritesStorage.js
 

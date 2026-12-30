@@ -1,13 +1,13 @@
 /*
 ==================================================
-NewCatalog
+Furball
 
 CustomerClient.js
 
 Customer Client
 
 Responsibility:
-- Communicate with NewCatalog Core Customer API.
+- Communicate with Furball Core Customer API.
 - Send authenticated Customer requests to Core.
 - Return Customer data to the Frontend.
 - Do not contain business logic.

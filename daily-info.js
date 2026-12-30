@@ -1,13 +1,13 @@
 /*
 =========================================
-NewCatalog
+Furball
 
 daily-info.js
 
 Daily Info Module
 
 Responsibility:
-- Display the daily NewCatalog information.
+- Display the daily Furball information.
 - Select content according to the current date.
 =========================================
 */

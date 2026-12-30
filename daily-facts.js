@@ -1,13 +1,13 @@
 /*
 =========================================
-NewCatalog
+Furball
 
 daily-facts.js
 
 Daily Facts Archive (Cats Edition)
 
 Responsibility:
-- Store the NewCatalog daily facts about cats.
+- Store the Furball daily facts about cats.
 - Select one fact according to the current date.
 =========================================
 */

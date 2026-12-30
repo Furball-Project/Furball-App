@@ -1,6 +1,6 @@
 /*
 =========================================
-NewCatalog
+Furball
 
 theme.js
 
@@ -16,7 +16,7 @@ Responsibility:
 
 const Theme = (() => {
 
-    const STORAGE_KEY = "NewCatalog-theme";
+    const STORAGE_KEY = "Furball-theme";
 
     function apply(theme) {
 
