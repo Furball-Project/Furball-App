@@ -1,7 +1,7 @@
 const exchangeRate = {
-  "eurToUah": 48.771,
+  "eurToUah": 48.2905,
   "source": "Monobank",
-  "updated": "2026-12-19"
+  "updated": "2027-01-02"
 };
 
 const products = [
@@ -14,6 +14,7 @@ const products = [
     "currency": "EUR",
     "price": 45,
     "sale": false,
+    "featuredHome": true,
     "salePercent": "",
     "oldPrice": "",
     "status": "available",
@@ -35,6 +36,7 @@ const products = [
     "currency": "EUR",
     "price": 55,
     "sale": false,
+    "featuredHome": false,
     "salePercent": "",
     "oldPrice": "",
     "status": "available",
@@ -55,6 +57,7 @@ const products = [
     "currency": "EUR",
     "price": 65,
     "sale": false,
+    "featuredHome": false,
     "salePercent": "",
     "oldPrice": "",
     "status": "available",
@@ -75,6 +78,7 @@ const products = [
     "currency": "EUR",
     "price": 75,
     "sale": false,
+    "featuredHome": false,
     "salePercent": "",
     "oldPrice": "",
     "status": "available",
@@ -95,6 +99,7 @@ const products = [
     "currency": "EUR",
     "price": 10,
     "sale": false,
+    "featuredHome": false,
     "salePercent": "",
     "oldPrice": "",
     "status": "available",
@@ -116,6 +121,7 @@ const products = [
     "currency": "EUR",
     "price": 12,
     "sale": false,
+    "featuredHome": true,
     "salePercent": "",
     "oldPrice": "",
     "status": "available",
@@ -137,6 +143,7 @@ const products = [
     "currency": "EUR",
     "price": 30,
     "sale": false,
+    "featuredHome": false,
     "salePercent": "",
     "oldPrice": "",
     "status": "available",
