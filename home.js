@@ -31,12 +31,27 @@ function updateCounters() {
   });
 }
 
+function getHomeFeaturedProducts(list, limit = 12) {
+  const available = list.filter((p) => p.status !== "sold").reverse();
+
+  // 1. Сначала берём товары с галочкой featuredHome
+  const featured = available.filter((p) => p.featuredHome === true);
+
+  // 2. Если отмечено меньше 12 — добираем остаток из остальных новинок
+  const selectedIds = new Set(featured.map((p) => p.id));
+  const rest = available.filter((p) => !selectedIds.has(p.id));
+
+  return [...featured, ...rest].slice(0, limit);
+}
+
 function showHomeNewProducts() {
   currentCategory = goHome;
 
   const container = document.getElementById("home-new-products");
 
-  const latestProducts = Sorting.apply(products.filter(p => p.status !== "sold").slice(-12).reverse());
+  const latestProducts = Sorting.apply(
+    getHomeFeaturedProducts(products, 12)
+  );
 
   let html = `
         <h2 class="home-section-title">
